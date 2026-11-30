@@ -33,8 +33,8 @@ export const presentations = [
     id: 'stem',
     title: { ru: 'STEM/STEAM с ChatGPT Edu', kk: 'ChatGPT Edu көмегімен STEM/STEAM' },
     source: {
-      ru: `${stemDirectory}/stem-chatgpt-edu.html`,
-      kk: `${stemDirectory}/stem-chatgpt-edu-kk.html`
+      ru: `${stemDirectory}/stem-chatgpt-edu.html?v=20261130-2`,
+      kk: `${stemDirectory}/stem-chatgpt-edu-kk.html?v=20261130-2`
     },
     embedded: true,
     count: 26
