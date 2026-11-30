@@ -124,6 +124,7 @@
       .presentation-shelf { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
+  <link rel="stylesheet" href="site-brand.css">
 </head>
 <body class="admin-support-page">
   <header class="site-header">
@@ -135,8 +136,8 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Меню</button>
       <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
         <a href="index.html#resources"><span lang="ru">На главную</span><span lang="kk">Басты бетке</span></a>
-        <button class="nav-action lang-toggle" type="button" aria-label="Переключить сайт на казахский язык">Қаз</button>
       </nav>
+      <span class="lang-toggle"></span>
     </div>
   </header>
   <main class="container admin-support-main">
@@ -147,6 +148,7 @@
       <div class="presentation-shelf" id="presentation-shelf" hidden></div>
     </section>
   </main>
+  <script src="language-menu.js"></script>
   <script src="script.js?v=20261119-3"></script>
   <script type="module" src="presentation-gallery.js?v=20261130-3"></script>
 </body>

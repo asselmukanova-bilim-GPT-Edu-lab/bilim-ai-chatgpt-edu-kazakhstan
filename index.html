@@ -3,230 +3,153 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bilim AI — ChatGPT EDU Kazakhstan</title>
-  <meta name="description" content="Черновой каркас информационного сайта Bilim AI — ChatGPT EDU Kazakhstan для педагогов и руководителей образования.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <meta name="description" content="Школьные плагины, инструкции, промпты и записи практикумов ChatGPT Edu для педагогов Казахстана.">
+  <title>BilimAI Mektep</title>
   <link rel="icon" type="image/png" href="assets/bilim-ai-logo-symbol.png">
-  <link rel="stylesheet" href="styles.css?v=20261119-10">
-  <link rel="stylesheet" href="responsive.css?v=20261126">
-  <style>
-    .licenses-hero { background: #f9faff; }
-    html[lang="ru"] #admin-support-card [lang="kk"],
-    html[lang="kk"] #admin-support-card [lang="ru"] { display: none; }
-    .capability-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-auto-rows: 1fr;
-      gap: clamp(.75rem, 1.65vw, 1.5rem);
-    }
-    .capability-grid .feature-card {
-      --card-tint: #f0ebff;
-      --card-edge: #e3dcfa;
-      --card-line: #7958de;
-      display: grid;
-      align-content: space-between;
-      justify-items: start;
-      gap: .9rem;
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      min-height: clamp(7.5rem, 10vw, 9.5rem);
-      padding: clamp(1rem, 1.8vw, 1.75rem);
-      border: 1px solid var(--card-edge);
-      border-radius: 1.25rem;
-      background: radial-gradient(ellipse at 100% 0, var(--card-tint), #fff 78%);
-      box-shadow: 0 8px 24px #321e650c;
-    }
-    .capability-grid .feature-card:nth-child(even) {
-      --card-tint: #e8f4ff;
-      --card-edge: #dce8f6;
-      --card-line: #5074c6;
-    }
-    .capability-grid .feature-card::before {
-      content: '';
-      width: 1.65rem;
-      height: 3px;
-      border-radius: 3px;
-      background: var(--card-line);
-    }
-    .capability-grid .feature-card::after {
-      content: '';
-      z-index: -1;
-      position: absolute;
-      inset: 0 0 0 auto;
-      width: min(42%, 7.5rem);
-      background: url('assets/seminar-kazakh-ornament.png') right center / auto 110% no-repeat;
-      filter: grayscale(1);
-      mix-blend-mode: multiply;
-      mask-image: linear-gradient(to right, transparent, #000 42%);
-      pointer-events: none;
-    }
-    .capability-grid .feature-card h3 {
-      margin: 0;
-      max-width: 19ch;
-      font-size: clamp(1.05rem, 1.45vw, 1.3rem);
-      line-height: 1.25;
-      font-weight: 800;
-    }
-    .capability-grid .feature-card:hover {
-      border-color: var(--card-line);
-      box-shadow: 0 12px 28px #321e6517;
-      transform: translateY(-3px);
-    }
-    .capability-grid .feature-card:focus-visible {
-      outline: 2px solid var(--card-line);
-      outline-offset: 3px;
-    }
-    @media (max-width: 64rem) {
-      .capability-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 35rem) {
-      .capability-grid .feature-card {
-        min-height: 6.75rem;
-        padding: .8rem;
-        border-radius: 1rem;
-      }
-      .capability-grid .feature-card h3 { font-size: .975rem; }
-    }
-    @media (max-width: 22rem) {
-      .capability-grid { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .capability-grid .feature-card:hover { transform: none; }
-    }
-    .licenses-frame {
-      display: block;
-      width: 100%;
-      height: min(60.2vw, 54rem);
-      border: 0;
-    }
-    @media (max-width: 650px) {
-      .licenses-frame { height: calc(60.2vw + 5rem); }
-    }
-  </style>
+  <link rel="stylesheet" href="mektep-theme.css">
+  <link rel="stylesheet" href="mektep-home.css">
+  <link rel="stylesheet" href="focus-carousel.css">
+  <script src="language-menu.js" defer></script>
+  <script src="focus-carousel.js" defer></script>
+  <script src="mektep-home.js" defer></script>
 </head>
-<body>
+<body id="top">
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Bilim AI — главная">
-        <img class="brand-logo brand-logo-dark" src="assets/bilim-ai-logo-dark.png" alt="Bilim AI">
-        <span class="brand-context"><span>ChatGPT EDU — МЕКТЕП</span><span>Kazakhstan</span></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Меню</button>
-      <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
-        <a href="about.html">О проекте</a>
-        <a href="team.html">О нас</a>
-        <a href="#community">Комьюнити</a>
-        <button class="nav-action lang-toggle" type="button" aria-label="Переключить сайт на казахский язык">Қаз</button>
+    <div class="wrap header-row">
+      <a class="brand" href="#home"><img class="brand-logo" src="assets/bilim-ai-logo-dark.png" alt="Bilim AI" width="1665" height="841"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <a href="#products" data-t="products">ИИ-продукты</a>
+        <details class="nav-menu" id="project-menu">
+          <summary><span data-t="about">О проекте</span></summary>
+          <ul class="nav-dropdown">
+            <li><a href="about.html" data-t="project">Проект BilimAI Mektep</a></li>
+            <li><a href="team.html" data-t="team">AI-методисты</a></li>
+            <li><button type="button" id="project-registration" data-t="projectRegistration">Регистрация на платформе ChatGPT Edu</button></li>
+            <li><button type="button" id="project-statistics" data-t="projectStatistics">Статистика Power BI</button></li>
+          </ul>
+        </details>
+        <details class="nav-menu" id="support-menu">
+          <summary><span data-t="support">Методическая поддержка</span></summary>
+          <ul class="nav-dropdown">
+            <li><button type="button" data-support="webinars" data-t="webinars">Записи вебинаров</button></li>
+            <li><a href="administrative-support.html" data-t="seminars">Семинар-практикум</a></li>
+            <li><a href="administrative-support.html#presentations-title" data-t="presentations">Подборка презентаций</a></li>
+            <li>
+              <details class="prompt-menu">
+                <summary data-t="prompts">Промпты</summary>
+                <div class="prompt-menu-items">
+                  <button type="button" data-support="promptConstructor" data-t="promptConstructor">Конструктор промптов</button>
+                  <a href="https://asselmukanova-bilim-gpt-edu-lab.github.io/manual-on-prompts/" data-t="promptGuide">Руководство по промптам</a>
+                </div>
+              </details>
+            </li>
+            <li><a href="social.html" data-t="practice">Обмен опытом</a></li>
+            <li><a href="codex-challenge.html" data-t="championship">Чемпионы Codex</a></li>
+            <li><a href="materials.html" data-t="regulations">Нормативные документы</a></li>
+            <li><a href="https://adilet.zan.kz/rus/docs/V2200029767" id="curriculum-link" target="_blank" rel="noopener" data-t="curricula">Типовые учебные программы</a></li>
+          </ul>
+        </details>
+        <details class="nav-menu" id="contact-menu">
+          <summary><span data-t="contacts">Контакты</span></summary>
+          <ul class="nav-dropdown">
+            <li><a href="https://wa.me/77003449505" target="_blank" rel="noopener" data-t="whatsapp">Написать в WhatsApp</a></li>
+            <li><a href="https://t.me/BilimClassHelpBot" target="_blank" rel="noopener" data-t="telegram">Открыть Telegram-бот</a></li>
+            <li><a href="tel:+77003449505"><span data-t="call">Позвонить</span> +7 (700) 344-95-05</a></li>
+            <li><a href="social.html" data-t="social">Социальные сети</a></li>
+          </ul>
+        </details>
       </nav>
+      <div class="header-actions">
+        <button id="mobile-menu" class="button outline" type="button" aria-expanded="false" aria-controls="main-nav" data-t="menu">Меню</button>
+        <span id="language"></span>
+        <a id="account" href="account/" class="button outline" data-t="login" hidden>Войти</a>
+      </div>
     </div>
   </header>
 
-  <main id="top">
-    <section id="about" class="licenses-hero" aria-label="Карта Казахстана">
-      <iframe class="licenses-frame" src="kazakhstan-licenses-map.html?v=20261127-4" title="Қазақстанның интерактивті картасы"></iframe>
-    </section>
-
-    <section class="section capabilities" id="resources">
-      <div class="container">
-        <div class="section-head"><h2>Возможности платформы</h2></div>
-        <div class="card-grid capability-grid">
-          <a class="feature-card" href="plugins.html"><h3>Плагины</h3></a>
-          <a class="feature-card" href="https://asselmukanova-bilim-gpt-edu-lab.github.io/manual-on-prompts/"><h3>Промпты</h3></a>
-          <a class="feature-card" id="admin-support-card" href="administrative-support.html"><h3><span lang="ru">Методическая поддержка</span><span lang="kk">Әдістемелік қолдау</span></h3></a>
-          <a class="feature-card" href="webinars.html"><h3>Вебинары</h3></a>
-          <a class="feature-card" href="social.html"><h3>Социальные сети</h3></a>
-          <a class="feature-card" href="statistics.html"><h3>Статистика</h3></a>
-          <a class="feature-card" href="#experts"><h3>Чемпионы и тренеры</h3></a>
-          <a class="feature-card" href="materials.html"><h3>Нормативные документы</h3></a>
+  <main id="home">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-layout">
+        <div class="focus-carousel" role="group" aria-label="Иллюстрации Bilim AI">
+          <div class="focus-viewport" id="hero-photos">
+            <div class="focus-slide active" style="--slot: 0"><img src="assets/mektep/solar-system.webp" alt="Учитель показывает Солнечную систему на интерактивной доске" width="1536" height="1024" fetchpriority="high" draggable="false"></div>
+            <div class="focus-slide is-adjacent" style="--slot: 1" aria-hidden="true"><img src="assets/mektep/planner.webp" alt="Завуч с ноутбуком и планером на неделю" width="1536" height="1024" decoding="async" draggable="false"></div>
+            <div class="focus-slide" style="--slot: 2" aria-hidden="true"><img src="assets/mektep/worksheets.webp" alt="Две учительницы заполняют рабочий лист" width="1536" height="1024" fetchpriority="low" decoding="async" draggable="false"></div>
+            <div class="focus-slide" style="--slot: 3" aria-hidden="true"><img src="assets/mektep/robotics.webp" alt="Учитель и ученики собирают робота" width="1536" height="1024" fetchpriority="low" decoding="async" draggable="false"></div>
+            <div class="focus-slide" style="--slot: -2" aria-hidden="true"><img src="assets/mektep/geometry.webp" alt="Учительница с планшетом и ученица у экрана с геометрическими фигурами" width="1536" height="1024" fetchpriority="low" decoding="async" draggable="false"></div>
+            <div class="focus-slide is-adjacent" style="--slot: -1" aria-hidden="true"><img src="assets/mektep/water-cycle.webp" alt="Учительница с карточками круговорота воды" width="1536" height="1024" decoding="async" draggable="false"></div>
+          </div>
+          <button class="focus-control focus-previous" type="button" aria-label="Предыдущая иллюстрация" aria-controls="hero-photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button class="focus-control focus-next" type="button" aria-label="Следующая иллюстрация" aria-controls="hero-photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button class="focus-control focus-playback" type="button" aria-label="Приостановить автопрокрутку" aria-controls="hero-photos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="focus-pause-icon" d="M9 5v14m6-14v14"/><path class="focus-play-icon" d="m9 5 10 7-10 7z"/></svg></button>
+          <span class="focus-status" aria-live="polite" aria-atomic="true"></span>
         </div>
-      </div>
-    </section>
-
-    <section class="section news-section" id="webinars">
-      <div class="container">
-        <div class="section-head"><div><span class="eyebrow">Новости и события</span><h2>Актуальное</h2></div><a href="#news">Все новости →</a></div>
-        <div class="card-grid news-grid">
-          <article class="news-card"><div class="image-placeholder gradient-a"><span>Изображение</span></div><div class="news-body"><span class="tag">Объявление</span><h3>Новый этап проекта ChatGPT EDU Kazakhstan</h3><p>Здесь будет короткий анонс события или важного обновления проекта.</p><time datetime="2026-09-18">18 сентября 2026</time></div></article>
-          <article class="news-card"><div class="image-placeholder gradient-b"><span>Изображение</span></div><div class="news-body"><span class="tag">Вебинар</span><h3>Практическое применение ИИ в работе педагога</h3><p>Карточка вебинара со спикером, языком проведения и ссылкой.</p><time datetime="2026-09-25">25 сентября 2026</time></div></article>
-          <article class="news-card"><div class="image-placeholder gradient-c"><span>Изображение</span></div><div class="news-body"><span class="tag">Материалы</span><h3>Подборка методических рекомендаций</h3><p>Место для новых инструкций, записей и материалов для педагогов.</p><time datetime="2026-09-30">30 сентября 2026</time></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="support-band" id="support">
-      <div class="container support-grid">
-        <div class="support-copy">
-          <h2>Поддержка на каждом этапе</h2>
-          <div class="support-actions" aria-label="Каналы поддержки">
-            <a class="support-contact support-contact-whatsapp" href="https://api.whatsapp.com/send/?phone=77003449505&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="Написать в поддержку Bilim AI через WhatsApp">
-              <span><small>Написать в</small><strong>WhatsApp</strong></span>
-            </a>
-            <a class="support-contact support-contact-telegram" href="https://t.me/BilimClassHelpBot" target="_blank" rel="noopener noreferrer" aria-label="Открыть Telegram-бот поддержки BilimClass">
-              <span><small>Открыть</small><strong>Telegram</strong></span>
-            </a>
-            <a class="support-contact support-contact-phone" href="tel:+77003449505" aria-label="Позвонить в поддержку Bilim AI по номеру плюс семь семьсот триста сорок четыре девяносто пять ноль пять">
-              <span><small>Позвонить</small><strong>+7 (700) 344-95-05</strong></span>
-            </a>
+        <div class="wrap hero-copy">
+          <h1 id="title" data-t="title">ChatGPT Edu для школ Казахстана</h1>
+          <div class="hero-descriptions">
+            <p class="hero-description is-current">Подготовьте урок о Солнечной системе с ChatGPT Edu. Составьте план занятия, придумайте задания и подберите наглядные материалы для класса.</p>
+            <p class="hero-description"></p>
+            <p class="hero-description"></p>
+            <p class="hero-description"></p>
+            <p class="hero-description"></p>
+            <p class="hero-description"></p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="button hero-start" id="access" data-t="access">Как начать работу</button>
+            <a class="button hero-statistics" href="#region-map" data-t="mapLink">Посмотреть статистику по регионам</a>
           </div>
         </div>
-        <div class="support-visual"><img class="visual-symbol" src="assets/bilim-ai-logo-symbol.png" alt="" aria-hidden="true"><div class="visual-copy"><span>Bilim AI для образования</span><strong>Обучение • практика • поддержка</strong></div></div>
       </div>
     </section>
 
-    <section class="section" id="all-resources">
-      <div class="container">
-        <div class="section-head"><div><span class="eyebrow">Быстрый доступ</span><h2>Популярные ресурсы</h2></div><a href="#resources">Все ресурсы →</a></div>
-        <div class="resource-row">
-          <a href="#prompts"><span>▱</span><div><h3>База промптов</h3><p>Готовые решения для школьных предметов</p></div></a>
-          <a href="#methods"><span>▤</span><div><h3>Методические материалы</h3><p>Пошаговые инструкции и шаблоны</p></div></a>
-          <a href="webinars.html"><span>▶</span><div><h3>Записи вебинаров</h3><p>Обучающие видео в удобном формате</p></div></a>
-          <a href="#links"><span>↗</span><div><h3>Полезные ссылки</h3><p>Проверенные внешние ресурсы</p></div></a>
+    <section class="wrap map-section" id="region-map" aria-labelledby="map-title">
+      <div class="section-heading">
+        <h2 id="map-title" data-t="mapTitle">Статистика по регионам</h2>
+      </div>
+      <iframe id="map-frame" title="Интерактивная карта Казахстана" src="kazakhstan-licenses-map.html?v=20261130-1"></iframe>
+      <p class="map-footer"><a class="link-button" href="statistics.html" data-t="statisticsFull">Открыть полный отчёт</a></p>
+    </section>
+
+    <div id="resources">
+      <section class="wrap product-section" id="products" aria-labelledby="products-title">
+        <div class="section-heading">
+          <h2 id="products-title" data-t="products">ИИ-продукты</h2>
+          <p data-t="productsIntro">Посмотрите, как каждый плагин помогает в конкретной задаче.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="community" id="community">
-      <div class="container community-grid">
-        <div><span class="eyebrow light">Вместе мы сильнее</span><h2>Сообщество практиков</h2><p>Обменивайтесь опытом, задавайте вопросы и находите коллег для совместных образовательных проектов.</p><a class="button button-light" href="#join">Присоединиться <span>→</span></a></div>
-        <div class="community-points"><div><span>01</span><strong>Опыт педагогов</strong></div><div><span>02</span><strong>Совместные проекты</strong></div><div><span>03</span><strong>Идеи для уроков</strong></div><div><span>04</span><strong>Поддержка коллег</strong></div></div>
-      </div>
-    </section>
+        <div id="product-list" class="card-grid"></div>
+        <a class="link-button product-library" href="plugins.html" data-t="pluginsPage">Все плагины</a>
+      </section>
+    </div>
   </main>
 
-  <footer class="site-footer" id="platform">
-    <div class="container footer-grid">
-      <div><div class="brand footer-brand"><img class="brand-logo brand-logo-light" src="assets/bilim-ai-logo-light.png" alt="Bilim AI"><span class="brand-context">ChatGPT EDU Kazakhstan</span></div><p>Единое пространство для ответственного применения ИИ в образовании.</p></div>
-      <div><h3>Проект</h3><a href="about.html">О проекте</a><a href="statistics.html">Статистика</a><a href="#community">Сообщество</a></div>
-      <div><h3>Материалы</h3><a href="materials.html">Нормативные правовые акты</a><a href="plugins.html">Плагины</a><a href="#prompts">Промпты</a><a href="webinars.html">Вебинары</a></div>
-      <div><h3>Помощь</h3><a href="#support">Поддержка</a><a href="#guide">Гид по сайту</a><a href="#faq">Частые вопросы</a></div>
-      <div><h3>Контакты</h3><a href="tel:+77003449505">+7 (700) 344-95-05</a><a href="https://api.whatsapp.com/send/?phone=77003449505&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://t.me/BilimClassHelpBot" target="_blank" rel="noopener noreferrer">Telegram</a></div>
+  <footer id="community">
+    <div class="wrap footer-row" id="support">
+      <div class="footer-brand">
+        <a href="#home"><img src="assets/bilim-ai-logo-light.png" alt="Bilim AI" width="1665" height="841"></a>
+        <p data-t="aboutDescription">Ресурсы по работе с ИИ для школ Казахстана.</p>
+      </div>
+      <section class="footer-links">
+        <h2><a href="about.html" data-t="about">О проекте</a></h2>
+        <a href="team.html" data-t="team">AI-методисты</a>
+        <a href="statistics.html" data-t="statistics">Статистика</a>
+      </section>
+      <section class="footer-links">
+        <h2><a href="administrative-support.html" data-t="support">Методическая поддержка</a></h2>
+        <a href="webinars.html" data-t="webinars">Записи вебинаров</a>
+        <a href="administrative-support.html#presentations-title" data-t="presentations">Подборка презентаций</a>
+      </section>
+      <section class="footer-links">
+        <h2 data-t="contacts">Контакты</h2>
+        <a href="tel:+77003449505">+7 (700) 344-95-05</a>
+        <a href="social.html" data-t="social">Социальные сети</a>
+      </section>
     </div>
-    <div class="container footer-bottom"><span>© 2026 Bilim AI</span><span>Черновой каркас сайта</span></div>
   </footer>
-  <script src="script.js?v=20261127-6"></script>
-  <script>
-    (() => {
-      const frame = document.querySelector('.licenses-frame');
-      let observer;
 
-      function fitMap() {
-        observer?.disconnect();
-        const map = frame.contentDocument?.querySelector('main');
-        if (!map) return;
-
-        const resize = () => {
-          frame.style.height = Math.ceil(map.getBoundingClientRect().height) + 'px';
-        };
-        resize();
-        observer = new ResizeObserver(resize);
-        observer.observe(map);
-      }
-
-      frame.addEventListener('load', fitMap);
-      fitMap();
-    })();
-  </script>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <button type="button" class="close" id="close-dialog" aria-label="Закрыть">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
 </body>
 </html>
+

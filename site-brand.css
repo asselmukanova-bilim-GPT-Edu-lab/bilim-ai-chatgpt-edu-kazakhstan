@@ -1,0 +1,98 @@
+:root {
+  --container: var(--mektep-container);
+  --gutter: var(--mektep-gutter);
+  --section-space: clamp(2rem, 4.5vw, 4.5rem);
+}
+
+body { background: var(--mektep-surface); }
+button, input, select, textarea { font-family: inherit; }
+:focus-visible { outline: 3px solid var(--mektep-accent); outline-offset: 3px; }
+
+.site-header { background: var(--mektep-paper); border-color: var(--mektep-line); backdrop-filter: none; }
+.site-header .header-inner {
+  min-height: var(--mektep-header-height);
+  height: auto;
+  gap: clamp(.5rem, 1.5vw, 1.25rem);
+  padding-block: .375rem;
+}
+.site-header .brand { margin-inline-end: auto; }
+.site-header .brand-context { border-color: var(--mektep-line); }
+.site-header .main-nav { font-size: .9375rem; font-weight: 500; }
+.site-header :is(.nav-current, .back-link) { color: var(--mektep-accent-hover); }
+.site-header :is(.back-link, .menu-toggle) { border: 1px solid var(--mektep-line); border-radius: var(--mektep-control-radius); font-weight: 600; }
+.site-header .menu-toggle { background: var(--mektep-paper); font-size: .9375rem; }
+
+main :is(h1, h2) { font-weight: 800; line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
+main :is(.team-heading, .plugin-cards-intro, .challenge-hero, .npa-hero, .social-hero) h1,
+.admin-support-main h1, .stats-main h1, .project-overview h1 { font-size: var(--mektep-h1); line-height: 1.1; }
+main :is(.section-head, .challenge-section, .stats-section, .presentation-directory, .npa-intro, .upcoming-webinars, .webinars-library-head) h2 {
+  font-size: var(--mektep-h2);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+:is(.button-primary, .npa-button-primary) { background: var(--mektep-accent); color: var(--mektep-paper); box-shadow: none; }
+:is(.button-primary, .npa-button-primary):hover { background: var(--mektep-accent-hover); }
+:is(.button, .npa-button, .stats-link, .challenge-primary, .challenge-jump a, .presentation-open, .presentation-controls button) {
+  border-radius: var(--mektep-control-radius);
+}
+
+:is(.team-page, .admin-support-page, .statistics-page, .plugin-cards-page, .challenge-page, .materials-page, .social-page, .webinars-page) {
+  background: var(--mektep-surface);
+}
+.team-main, .project-overview, .plugin-cards-intro, .upcoming-webinars {
+  background: radial-gradient(ellipse at 93% 0%, var(--mektep-pale), transparent 70%), var(--mektep-surface);
+}
+.project-overview :is(h1, .project-subtitle, .project-summary h2, .project-highlights dd) { color: var(--mektep-accent-hover); }
+.project-overview .project-allocation dd { background: var(--mektep-accent-hover); }
+.project-highlights > div { background: var(--mektep-paper); border-color: var(--mektep-line); border-radius: var(--mektep-radius); }
+.plugin-cards-intro::before, .npa-hero::before, .social-hero::before, .plugin-slide-card::before { background: none; }
+.plugin-slide-grid .plugin-slide-card, .challenge-hero, .npa-hero, .social-hero { background: var(--mektep-gradient); }
+.plugin-slide-card { border-radius: var(--mektep-radius); box-shadow: var(--mektep-shadow); }
+.plugin-slide-card:hover, .plugin-slide-card:focus-visible { box-shadow: 0 12px 28px rgb(70 45 150 / 17%); }
+.plugin-info-block { border-color: var(--mektep-line); }
+.plugin-info-block p, .plugin-summary { color: var(--mektep-muted); }
+.plugin-info-block h3 { color: var(--mektep-accent-hover); }
+.plugin-slide-copy :is(p, dd), .team-card :is(p, li), .npa-card p { font-size: 1rem; line-height: 1.5; }
+
+:is(.team-card, .presentation-card, .video-card, .npa-card, .npa-toolbar, .social-card, .challenge-card) {
+  border-color: var(--mektep-line);
+  border-radius: var(--mektep-radius);
+  background-color: var(--mektep-paper);
+  box-shadow: var(--mektep-shadow);
+}
+:is(.npa-note, .challenge-tinted, .upcoming-notice) { background: var(--mektep-pale); }
+.npa-number, .social-card .social-icon { color: var(--mektep-accent-hover); background: var(--mektep-pale); }
+.npa-category { font-size: .8125rem; color: var(--mektep-accent-hover); }
+.npa-hero-inner, .social-hero-inner { min-height: 0; padding-block: clamp(2rem, 5vw, 3.75rem); }
+.npa-hero-logo, .social-hero-logo { width: auto; height: clamp(3.625rem, 11vw, 8.75rem); opacity: 1; }
+.challenge-page { --challenge-purple: var(--mektep-accent-hover); --challenge-border: var(--mektep-line); }
+.challenge-primary { color: var(--mektep-accent-hover); background: var(--mektep-paper); }
+.challenge-primary:hover, .challenge-jump a:hover { background: var(--mektep-pale); }
+.challenge-jump a { background: var(--mektep-surface); }
+
+.activation-series { --series: var(--mektep-accent); --series-label: var(--mektep-paper); }
+.usage-series { --series: var(--mektep-lavender); --series-label: var(--mektep-ink); }
+.chart-fill .chart-value { color: var(--series-label); }
+@container bar (max-width: 3.75rem) {
+  .chart-fill .chart-value { color: var(--mektep-ink); }
+}
+
+@media (max-width: 61.25rem) {
+  .site-header .main-nav {
+    border-color: var(--mektep-line);
+    border-radius: var(--mektep-control-radius);
+    box-shadow: var(--mektep-shadow);
+  }
+}
+
+@media (max-width: 38rem) {
+  .site-header .brand-context { display: none; }
+  .site-header .header-inner { min-height: 4rem; }
+  .site-header .menu-toggle { padding-inline: .65rem; }
+  .npa-hero-logo, .social-hero-logo { opacity: .18; }
+}
+
+@media (max-width: 22rem) {
+  .site-header .header-inner { width: calc(100% - 1.5rem); gap: .25rem; }
+}
