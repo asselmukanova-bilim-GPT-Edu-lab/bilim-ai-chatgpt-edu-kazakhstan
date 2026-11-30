@@ -298,7 +298,14 @@ function paint() {
 function show(title, markup) {
   content.innerHTML = `<h2 class="dialog-title" id="dialog-title">${title}</h2>${markup}`;
   if (!dialog.open) dialog.showModal();
-  content.querySelector('input, .button')?.focus();
+  if (content.querySelector('.product-guide-layout')) {
+    const heading = content.firstElementChild;
+    heading.tabIndex = -1;
+    heading.focus({preventScroll: true});
+    dialog.scrollTop = 0;
+  } else {
+    content.querySelector('input, .button')?.focus();
+  }
 }
 
 
@@ -307,23 +314,31 @@ async function copyPrompt(prompt, status) {
   catch { status.textContent = t.failedCopy; }
 }
 
-function guidePromptExamples(items, group, openFirst = false) {
+function guidePromptSection({items, group, title, intro, openFirst = false}) {
   const controls = items.map(({title}, index) => `<button type="button" class="guide-prompt-toggle" id="${group}-toggle-${index}" aria-controls="${group}-prompt-${index}" aria-expanded="${openFirst && index === 0}">${title}</button>`).join('');
-  const panels = items.map(({text, demo, demoTitle, demoPage = 'ustaz-simulations.html'}, index) => `<div class="ustaz-example-content guide-prompt-panel" id="${group}-prompt-${index}" role="region" aria-labelledby="${group}-toggle-${index}"${openFirst && index === 0 ? '' : ' hidden'}>
+  const panels = items.map(({title, text, demo, demoTitle, demoPage = 'ustaz-simulations.html'}, index) => `<div class="ustaz-example-content guide-prompt-panel" id="${group}-prompt-${index}" role="region" aria-labelledby="${group}-toggle-${index}"${openFirst && index === 0 ? '' : ' hidden'}>
+      <h4 class="guide-preview-title">${title}</h4>
       <p class="prompt">${text}</p>
       <div class="ustaz-example-actions">
         <button class="button outline" type="button">${t.copy}</button>
       </div><p class="feedback" role="status"></p>
       ${demo ? `<p class="ustaz-demo">${t.simulationDemo} — <strong>${demoTitle}</strong><br><a class="link-button" href="${assetUrl(demoPage + ':' + lang, demo)}" target="_blank" rel="noopener" aria-label="${t.simulationOpen} — ${demoTitle}">${t.simulationOpen}</a></p>` : ''}
     </div>`).join('');
-  return `<div class="guide-prompt-group"><div class="guide-prompt-grid">${controls}</div>${panels}</div>`;
+  return `<div class="guide-prompt-section">
+    <section class="guide-template-card" aria-labelledby="${group}-title">
+      <h3 class="dialog-subheading" id="${group}-title">${title}</h3>
+      ${intro ? `<p class="dialog-text">${intro}</p>` : ''}
+      <div class="guide-prompt-grid">${controls}</div>
+    </section>
+    ${panels}
+  </div>`;
 }
 
 content.addEventListener('click', event => {
-  const control = event.target.closest('.guide-prompt-toggle');
+  const control = event.target.closest('[data-guide-integration], .guide-prompt-toggle');
   if (!control) return;
   const shouldOpen = control.getAttribute('aria-expanded') === 'false';
-  control.closest('.guide-prompt-grid').querySelectorAll('.guide-prompt-toggle').forEach(button => {
+  control.closest('.product-guide-layout').querySelectorAll('[data-guide-integration], .guide-prompt-toggle').forEach(button => {
     const expanded = button === control && shouldOpen;
     button.setAttribute('aria-expanded', String(expanded));
     byId(button.getAttribute('aria-controls')).hidden = !expanded;
@@ -336,33 +351,27 @@ byId('product-list').addEventListener('click', event => {
   const product = products.find(item => item.id === trigger.dataset.productGuide);
   const isUstaz = product.id === 'ustaz';
   const guide = isUstaz ? {intro:t.ustazIntro,steps:t.ustazSteps,open:t.openUstaz,prompts:t.ustazPrompts} : t[product.id];
-  show(product.name, `<p class="dialog-text">${guide.intro}</p>
-    <ol class="guide-steps">${guide.steps.map(step => `<li>${step}</li>`).join('')}</ol>
-    <a class="button primary" href="${product.url}" target="_blank" rel="noopener">${guide.open}</a>
-    ${isUstaz ? `<section class="ustaz-examples">
-      <details id="bilimclass-guide">
-        <summary>${t.ustazBilimClass.title}</summary>
-        <div class="ustaz-example-content">
-          <ol class="guide-steps">${t.ustazBilimClass.steps.map(step => `<li>${step}</li>`).join('')}</ol>
-          <p class="prompt">${t.ustazBilimClass.prompt}</p>
-          <button class="button outline" type="button">${t.copy}</button>
-          <p class="feedback" role="status"></p>
-        </div>
-      </details>
-    </section>` : ''}
-    <section class="ustaz-examples" aria-labelledby="product-examples-title">
-      <h3 class="dialog-subheading" id="product-examples-title">${isUstaz ? t.ustazExamples : t.guidePrompts}</h3>
-      <p class="dialog-text">${isUstaz ? t.ustazSequence : t.guideFill}</p>
-      ${guidePromptExamples(guide.prompts, `${product.id}-lesson`, true)}
-    </section>
-    ${guide.extraPrompts ? `<section class="ustaz-examples" aria-labelledby="extra-materials-title">
-      <h3 class="dialog-subheading" id="extra-materials-title">${guide.extraTitle}</h3>
-      ${guidePromptExamples(guide.extraPrompts, `${product.id}-extra`)}
-    </section>` : ''}
-    ${isUstaz ? `<section class="ustaz-examples" aria-labelledby="simulation-title">
-      <h3 class="dialog-subheading" id="simulation-title">${t.simulationTitle}</h3>
-      ${guidePromptExamples(t.simulationPrompts, 'ustaz-simulation')}
-    </section>` : ''}`);
+  const integration = isUstaz ? t.ustazBilimClass : null;
+  show(product.name, `<div class="product-guide-layout">
+    <div class="product-guide-instructions">
+      <p class="dialog-text">${guide.intro}</p>
+      <ol class="guide-steps">${guide.steps.map(step => `<li>${step}</li>`).join('')}</ol>
+      <a class="button primary" href="${product.url}" target="_blank" rel="noopener">${guide.open}</a>
+      ${integration ? `<button type="button" class="guide-integration-toggle" data-guide-integration id="bilimclass-guide" aria-controls="bilimclass-panel" aria-expanded="false">${integration.title}</button>` : ''}
+    </div>
+    ${integration ? `<div class="ustaz-example-content guide-prompt-panel guide-integration-panel" id="bilimclass-panel" role="region" aria-labelledby="bilimclass-guide" hidden>
+      <h4 class="guide-preview-title">${integration.title}</h4>
+      <ol class="guide-steps">${integration.steps.map(step => `<li>${step}</li>`).join('')}</ol>
+      <p class="prompt">${integration.prompt}</p>
+      <button class="button outline" type="button">${t.copy}</button>
+      <p class="feedback" role="status"></p>
+    </div>` : ''}
+    <div class="guide-workspace">
+      ${guidePromptSection({items:guide.prompts, group:`${product.id}-lesson`, title:isUstaz ? t.ustazExamples : t.guidePrompts, intro:isUstaz ? t.ustazSequence : t.guideFill, openFirst:true})}
+      ${guide.extraPrompts ? guidePromptSection({items:guide.extraPrompts, group:`${product.id}-extra`, title:guide.extraTitle}) : ''}
+      ${isUstaz ? guidePromptSection({items:t.simulationPrompts, group:'ustaz-simulation', title:t.simulationTitle}) : ''}
+    </div>
+  </div>`);
   content.querySelectorAll('.ustaz-example-content').forEach(example => {
     example.querySelector('button').addEventListener('click', () => {
       copyPrompt(example.querySelector('.prompt').textContent, example.querySelector('[role="status"]'));
