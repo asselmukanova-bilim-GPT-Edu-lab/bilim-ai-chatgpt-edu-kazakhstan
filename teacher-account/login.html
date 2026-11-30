@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аккаунт учителя — Bilim AI</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="account.css">
+  <link rel="stylesheet" href="../site-back.css?v=1">
+  <script src="../language-menu.js" defer></script>
+  <script src="../site-back.js" defer></script>
+  <script src="account.js?v=3" defer></script>
+  <script type="module" src="knowledge-book.js"></script>
+</head>
+<body class="account-page account-page-knowledge">
+  <header class="container account-header">
+    <a class="site-back" href="../index.html" data-site-back><span lang="ru">Назад</span><span lang="kk">Артқа</span></a>
+    <a href="../index.html" aria-label="Bilim AI">
+      <img src="logo.png" alt="Bilim AI" width="116" height="58">
+    </a>
+    <span id="language"></span>
+  </header>
+
+  <main class="account-layout container">
+    <div class="account-card">
+      <section id="email-step">
+        <div class="account-modes" id="account-modes" role="group" aria-label="Режим входа и регистрации" data-label="accountModes">
+          <button type="button" class="account-mode" data-mode="signIn" data-text="signInMode" aria-pressed="true">Войти</button>
+          <button type="button" class="account-mode" data-mode="register" data-text="registerMode" aria-pressed="false">Зарегистрироваться</button>
+        </div>
+        <h1 id="email-title" data-text="signIn">Войти</h1>
+        <p id="email-help" data-text="signInHelp">Введите email своего аккаунта, чтобы получить одноразовый код.</p>
+        <form id="email-form">
+          <label for="email" data-text="email">Email</label>
+          <input id="email" type="email" autocomplete="email" required maxlength="254">
+          <div class="account-consent">
+            <label><input id="consent" type="checkbox" required> <span data-text="consent">Согласен на обработку данных для входа и ведения профиля.</span></label>
+            <a id="privacy" data-text="privacy" target="_blank" rel="noopener noreferrer" hidden>Политика обработки данных</a>
+          </div>
+          <button class="button button-primary" data-text="send">Получить код</button>
+        </form>
+      </section>
+
+      <section id="code-step" hidden>
+        <h1 data-text="checkTitle">Проверьте почту</h1>
+        <p><span data-text="checkHelp">Код отправлен на</span> <strong id="sent-email"></strong></p>
+        <form id="code-form">
+          <label for="code" data-text="code">Шестизначный код</label>
+          <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" required minlength="6" maxlength="6" pattern="[0-9]{6}">
+          <button class="button button-primary" data-text="verify">Подтвердить</button>
+          <div class="account-actions">
+            <button type="button" class="account-plain" id="resend" data-text="resend">Отправить снова</button>
+            <button type="button" class="account-plain" id="change-email" data-text="change">Изменить email</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="profile-step" hidden>
+        <h1 id="profile-title" data-text="profile">Профиль учителя</h1>
+        <p id="registration-help" data-text="registrationHelp" hidden>Укажите ФИО и номер телефона, чтобы завершить регистрацию.</p>
+        <p><span data-text="login">Логин</span> <strong id="profile-email"></strong></p>
+        <form id="profile-form">
+          <label for="full-name" data-text="name">ФИО</label>
+          <input id="full-name" autocomplete="name" minlength="3" maxlength="120" required>
+          <label for="phone" data-text="phone">Номер телефона</label>
+          <input id="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" required>
+          <button class="button button-primary" id="profile-submit" data-text="save">Сохранить профиль</button>
+        </form>
+        <button type="button" class="account-plain account-logout" id="logout" data-logout data-text="logout">Выйти</button>
+      </section>
+      <p id="status" class="account-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="account-book" id="account-book">
+      <div class="book-scene" aria-hidden="true">
+        <div class="book-shadow"></div>
+        <div class="book-model">
+          <div class="book-cover book-cover-left"></div>
+          <div class="book-cover book-cover-right"></div>
+          <div class="book-stack book-stack-left"></div>
+          <div class="book-stack book-stack-right"></div>
+          <div class="book-sheet book-sheet-left" data-page="left" data-art="lesson"></div>
+          <div class="book-sheet book-sheet-right" data-page="right" data-art="practice"></div>
+          <div class="book-binding"></div>
+          <div class="book-turn" hidden>
+            <div class="book-turn-face book-turn-front" data-page="front"></div>
+            <div class="book-turn-face book-turn-back" data-page="back"></div>
+          </div>
+        </div>
+      </div>
+      <div class="knowledge-stage" aria-hidden="true">
+        <canvas id="knowledge-book"></canvas>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
