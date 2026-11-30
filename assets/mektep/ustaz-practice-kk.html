@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Интерактивті оқу үлгілері</title>
+  <style>
+    *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f7f6fc;color:#221a35;font:16px/1.55 system-ui,sans-serif}
+    main{width:min(820px,calc(100% - 32px));margin:26px auto 48px}header,section{padding:clamp(16px,4vw,28px);border-radius:16px}header{background:#eae4fc}section{margin-top:16px;background:white;border:1px solid #e0d9ed;scroll-margin:12px}
+    h1,h2,p{margin:0}h1{font-size:clamp(26px,5vw,41px);line-height:1.15}h2{font-size:22px;line-height:1.3}p+p,section>p{margin-top:8px}nav{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:12px}a{color:#5424ac}
+    .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:10px;margin-top:12px}label{display:grid;gap:4px;align-content:start;font-size:14px;font-weight:700}input,select,button{font:inherit}input,select{width:100%;min-height:44px;padding:6px 8px;border:1px solid #bfb2d5;border-radius:8px;background:white;color:inherit}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button{min-height:44px;padding:7px 13px;border:1px solid #5424ac;background:#5424ac;color:white;border-radius:8px;cursor:pointer;font-weight:700}button[type=reset],.secondary{background:white;color:#5424ac}:focus-visible{outline:3px solid #7949d0;outline-offset:3px}
+    .question,.progress{font-weight:700}.question{margin-bottom:8px}.feedback:not(:empty){margin-top:10px;color:#4d2787;font-weight:650}.model,.transfer{font-size:14px;color:#534961}.result{margin-top:12px;padding:12px;border-radius:10px;background:#f2ebff}.bar{display:grid;grid-template-columns:5ch 1fr;gap:8px;align-items:center}.bar+.bar{margin-top:4px}meter{width:100%;height:22px}
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1 id="page-title">Интерактивті оқу үлгілері</h1><p id="intro"></p><nav id="jump-links"></nav></header>
+    <div id="activities"></div>
+  </main>
+  <script>
+    const labels = {
+      kk: {
+        title:'Интерактивті оқу үлгілері', intro:'Оқу ойынын ойнап көріңіз немесе модельдің шарттарын өзгертіп, нәтижені болжаңыз.',
+        game:'Өлшем шебері', gameIntro:'Өлшем бірліктерін ауыстырыңыз. Қате жауаптан кейін ишара беріледі.', check:'Жауапты тексеру', next:'Келесі кезең', reset:'Қайта бастау', answer:'Санмен жауап беріңіз',
+        progress:(done,total)=>`${total} кезеңнің ${done}-і орындалды.`, finished:'Ойын аяқталды. Үш өлшемді де дұрыс түрлендірдіңіз.', correct:'Дұрыс!', tryAgain:'Қайталап көріңіз.',
+        questions:[['2 м = ? см',200,'1 м = 100 см.'],['350 см = ? дм',35,'1 дм = 10 см. Сантиметр санын 10-ға бөліңіз.'],['1 км 250 м = ? м',1250,'1 км = 1000 м. Екі бөлікті метрмен қосыңыз.']],
+        fractions:'Жолақтағы бөлшектер', fractionIntro:'Бірдей ұзындықтағы екі бүтіннің қандай бөліктері боялатынын салыстырыңыз.', leftFraction:'Сол жақ бөлшек', rightFraction:'Оң жақ бөлшек',
+        fractionChoices:['Сол жақ бөлшек үлкен','Бөлшектер тең','Оң жақ бөлшек үлкен'], fractionTransfer:'Енді бір бөлшекті ғана өзгертіп, болжамды қайта тексеріңіз.',
+        balance:'Иінтірек тепе-теңдігі', balanceIntro:'Сол жақта 2 шартты бірлік жүк тіректен 3 бірлік қашықтықта тұр. Оң жақтағы шартты өзгертіңіз.', mass:'Оң жақтағы жүк', distance:'Оң жақтағы қашықтық',
+        balanceChoices:['Сол жағы төмен түседі','Тепе-теңдік сақталады','Оң жағы төмен түседі'], balanceResult:(m,d)=>`Сол жақтың әсері 2 × 3 = 6. Оң жақтың әсері ${m} × ${d} = ${m*d}.`,
+        balanceLimit:'Бұл — шартты модель. Иінтіректің өз салмағы мен үйкеліс есепке алынбайды.', balanceTransfer:'Жүкті өзгертпей, қашықтықты бір бірлікке ауыстырыңыз. Нәтиже қалай өзгерді?',
+        prediction:'Болжамыңыз', choose:'Болжамды таңдаңыз', run:'Модельді іске қосу', predicted:'Болжамыңыз сәйкес келді.', compare:'Болжамыңызды модель нәтижесімен салыстырып, себебін түсіндіріңіз.',
+      },
+      ru: {
+        title:'Интерактивные учебные примеры', intro:'Попробуйте учебную игру или измените условия модели и предскажите результат.',
+        game:'Мастер измерений', gameIntro:'Переводите единицы измерения. После неверного ответа появится подсказка.', check:'Проверить ответ', next:'Следующий раунд', reset:'Начать заново', answer:'Введите число',
+        progress:(done,total)=>`Пройдено ${done} из ${total} раундов.`, finished:'Игра завершена. Все три преобразования выполнены верно.', correct:'Верно!', tryAgain:'Попробуйте ещё раз.',
+        questions:[['2 м = ? см',200,'1 м = 100 см.'],['350 см = ? дм',35,'1 дм = 10 см. Разделите количество сантиметров на 10.'],['1 км 250 м = ? м',1250,'1 км = 1000 м. Сложите обе части в метрах.']],
+        fractions:'Дроби на полосках', fractionIntro:'Сравните закрашенные части двух целых одинаковой длины.', leftFraction:'Левая дробь', rightFraction:'Правая дробь',
+        fractionChoices:['Левая дробь больше','Дроби равны','Правая дробь больше'], fractionTransfer:'Измените только одну дробь и снова проверьте прогноз.',
+        balance:'Равновесие рычага', balanceIntro:'Слева груз в 2 условные единицы находится на расстоянии 3 единиц от опоры. Измените условия справа.', mass:'Груз справа', distance:'Расстояние справа',
+        balanceChoices:['Левая сторона опустится','Сохранится равновесие','Правая сторона опустится'], balanceResult:(m,d)=>`Слева 2 × 3 = 6. Справа ${m} × ${d} = ${m*d}.`,
+        balanceLimit:'Это условная модель. Вес самого рычага и трение не учитываются.', balanceTransfer:'Сохраните груз, но измените расстояние на единицу. Что произошло?',
+        prediction:'Ваш прогноз', choose:'Выберите прогноз', run:'Запустить модель', predicted:'Прогноз совпал.', compare:'Сравните прогноз с результатом модели и объясните различие.',
+      },
+    };
+    const lang = "kk";
+    const t = labels[lang];
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    document.querySelector('#page-title').textContent = t.title;
+    document.querySelector('#intro').textContent = t.intro;
+
+    function activity(id, title, description, layout) {
+      const link = document.createElement('a');
+      link.href = `#${id}`;
+      link.textContent = title;
+      document.querySelector('#jump-links').append(link);
+      const section = document.createElement('section');
+      section.id = id;
+      section.setAttribute('aria-labelledby', `${id}-title`);
+      section.innerHTML = `<h2 id="${id}-title">${title}</h2><p>${description}</p>${layout}`;
+      document.querySelector('#activities').append(section);
+      return section;
+    }
+
+    const game = activity('game', t.game, t.gameIntro, `<form>
+      <p class="progress" role="status"></p><div class="controls"><label><span class="question"></span><input type="number" step="1" min="0" inputmode="numeric" placeholder="${t.answer}" required></label></div>
+      <div class="actions"><button type="submit">${t.check}</button><button type="button" class="next" hidden>${t.next}</button><button type="reset">${t.reset}</button></div>
+      <p class="feedback" role="status"></p>
+    </form>`);
+    const gameForm = game.querySelector('form');
+    const gameInput = game.querySelector('input');
+    const gameCheck = game.querySelector('[type="submit"]');
+    const gameNext = game.querySelector('.next');
+    const gameFeedback = game.querySelector('.feedback');
+    let round = 0;
+    let solved = false;
+    function showRound() {
+      game.querySelector('.progress').textContent = t.progress(round, t.questions.length);
+      game.querySelector('.question').textContent = t.questions[round][0];
+      gameInput.value = '';
+      gameInput.readOnly = false;
+      gameCheck.disabled = false;
+      gameCheck.hidden = false;
+      gameNext.hidden = true;
+      gameFeedback.textContent = '';
+      solved = false;
+    }
+    gameForm.addEventListener('submit', event => {
+      event.preventDefault();
+      if (solved) return;
+      const [, answer, hint] = t.questions[round];
+      if (Number(gameInput.value) !== answer) {
+        gameFeedback.textContent = `${t.tryAgain} ${hint}`;
+        return;
+      }
+      solved = true;
+      const complete = round + 1 === t.questions.length;
+      gameInput.readOnly = true;
+      gameCheck.disabled = true;
+      gameCheck.hidden = true;
+      gameNext.hidden = complete;
+      gameFeedback.textContent = complete ? t.finished : t.correct;
+      game.querySelector('.progress').textContent = t.progress(round + 1, t.questions.length);
+      (complete ? game.querySelector('[type="reset"]') : gameNext).focus();
+    });
+    gameNext.addEventListener('click', () => { round += 1; showRound(); gameInput.focus(); });
+    gameForm.addEventListener('reset', () => { round = 0; showRound(); gameInput.focus(); });
+    showRound();
+
+    const fractions = [[1,4],[1,3],[1,2],[2,4],[2,3],[3,4],[4,4]];
+    const formatFraction = ([a,b]) => `${a}/${b}`;
+    const amounts = [1,2,3,4];
+    const relation = (left, right) => left === right ? 1 : left > right ? 0 : 2;
+    const options = choices => choices.map((label,index) => `<option value="${index}">${label}</option>`).join('');
+
+    function comparison(id, title, intro, controls, choices, followup, calculate) {
+      const section = activity(id, title, intro, `<form><div class="controls">
+        ${controls.map(([label,values]) => `<label>${label}<select>${options(values)}</select></label>`).join('')}
+        <label>${t.prediction}<select required><option value="">${t.choose}</option>${options(choices)}</select></label>
+      </div><div class="actions"><button type="submit">${t.run}</button><button type="reset">${t.reset}</button></div></form>
+      <p class="feedback" role="status"></p><div class="result" hidden></div><p class="transfer" hidden>${followup}</p>`);
+      const form = section.querySelector('form');
+      const status = section.querySelector('.feedback');
+      const result = section.querySelector('.result');
+      const transfer = section.querySelector('.transfer');
+      const [first, second, prediction] = form.querySelectorAll('select');
+      const clearResult = () => { status.textContent = ''; result.hidden = true; transfer.hidden = true; };
+      form.addEventListener('input', clearResult);
+      form.addEventListener('reset', clearResult);
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const outcome = calculate(Number(first.value), Number(second.value));
+        status.textContent = `${prediction.value === String(outcome.match) ? t.predicted : t.compare} ${choices[outcome.match]}.`;
+        result.innerHTML = outcome.view;
+        result.hidden = false;
+        transfer.hidden = false;
+      });
+    }
+
+    comparison('fractions', t.fractions, t.fractionIntro,
+      [[t.leftFraction,fractions.map(formatFraction)], [t.rightFraction,fractions.map(formatFraction)]],
+      t.fractionChoices, t.fractionTransfer, (a,b) => {
+        const [ln,ld] = fractions[a];
+        const [rn,rd] = fractions[b];
+        return {match:relation(ln*rd,rn*ld),view:
+          `<div class="bar"><span>${ln}/${ld}</span><meter min="0" max="1" value="${ln/ld}" aria-label="${t.leftFraction} ${ln}/${ld}"></meter></div>
+           <div class="bar"><span>${rn}/${rd}</span><meter min="0" max="1" value="${rn/rd}" aria-label="${t.rightFraction} ${rn}/${rd}"></meter></div>`};
+      });
+
+    comparison('balance', t.balance, t.balanceIntro, [[t.mass,amounts], [t.distance,amounts]],
+      t.balanceChoices, t.balanceTransfer, (a,b) => {
+        const [mass,distance] = [amounts[a],amounts[b]];
+        return {match:relation(6,mass*distance),view:`<p>${t.balanceResult(mass,distance)}</p><p class="model">${t.balanceLimit}</p>`};
+      });
+
+    const target = location.hash.slice(1);
+    if (['game','fractions','balance'].includes(target)) document.getElementById(target).scrollIntoView();
+  </script>
+</body>
+</html>

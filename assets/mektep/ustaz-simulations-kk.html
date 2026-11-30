@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Судың айналымы · HTML симуляциялары</title>
+  <style>
+    *{box-sizing:border-box} [hidden]{display:none!important}
+    body{margin:0;background:#f6f6fc;color:#22243c;font:16px/1.55 system-ui,sans-serif}
+    main{width:min(920px,calc(100% - 32px));margin:32px auto 48px}
+    header{padding:22px clamp(16px,4vw,34px);background:#eae4fc;border-radius:18px;margin-bottom:18px}
+    h1,h2,p{margin:0}h1{font-size:clamp(27px,4vw,42px);line-height:1.15}h2{font-size:22px;line-height:1.25}
+    header p,section>p{margin-top:7px;color:#4e4d66}nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:13px}a{color:#5225a6}
+    section{scroll-margin:12px;margin-top:16px;background:#fff;border:1px solid #dfdcef;border-radius:16px;padding:clamp(14px,4vw,24px)}
+    form{margin-top:14px}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+    label{display:grid;gap:4px;font-size:14px;font-weight:700}select,button{font:inherit}select{min-height:44px;width:100%;padding:6px 8px;border:1px solid #cac3df;border-radius:8px;background:#fff;color:inherit}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}button{cursor:pointer;padding:8px 13px;min-height:44px;border:1px solid #5425b2;border-radius:8px;background:#5425b2;color:#fff;font-weight:700}button[type=reset]{background:#fff;color:#5425b2}
+    :focus-visible{outline:3px solid #5329b9;outline-offset:3px}.result{margin-top:14px;padding:13px;background:#f4efff;border-radius:10px}.measure{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,35%) auto;align-items:center;gap:8px}.measure+.measure{margin-top:5px}
+    meter{width:100%;height:19px}.feedback{margin-block:10px 5px;font-weight:700}.explain{margin-bottom:5px}.model{font-size:13px}.transfer{margin-top:8px;color:#4e4d66}
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1 id="page-title">Судың айналымы</h1><p id="page-intro"></p><nav id="topics"></nav></header>
+    <div id="simulations"></div>
+  </main>
+  <script>
+    const labels = {
+      kk: {
+        title: 'Судың айналымы', intro: '4-сынып · Жаратылыстану. Шарттарды таңдаңыз, болжам жасаңыз, содан кейін нәтижені салыстырыңыз.',
+        predict: 'Болжамыңыз', pick: 'Болжамды таңдаңыз', run: 'Нәтижені көру', reset: 'Қайта бастау',
+        correct: 'Болжамыңыз модель нәтижесіне сай келді.', retry: 'Болжам мен нәтижені салыстырыңыз. Түсіндірмені оқып, қайта байқап көріңіз.', units: 'шартты бірлік',
+        heat: {
+          title: 'Жылу, булану және конденсация', task: 'Бетте су тамшылары пайда бола ма? Судың және беттің жағдайын өзгертіп көріңіз.',
+          controls: [['Судың температурасы', ['Салқындау су', 'Жылы су']], ['Су буы жанасатын бет', ['Жылы бет', 'Салқын бет']]],
+          choices: ['Тамшы пайда болмайды', 'Тамшы пайда болады'], measures: ['Буланған су', 'Бетке жиналған су'],
+          warm: 'Жылы суда булану қарқындырақ.', mild: 'Салқындау су да буланады, бірақ бұл модельде мөлшері азырақ.',
+          cool: 'Су буы салқын бетте конденсацияланып, тамшылар түзеді.', noCool: 'Бұл модельде жылы бетте тамшы көрсетілмейді.',
+          model: 'Шкала шартты. Нақты конденсацияға ауа ылғалдылығы мен бет температурасы әсер етеді.',
+          transfer: 'Енді судың температурасын өзгертпей, бетті ғана ауыстырыңыз. Қай нәтиже өзгерді? Неліктен?',
+        },
+        rain: {
+          title: 'Жауын суы қайда кетеді?', task: 'Жауын мөлшері мен жер бетін таңдаңыз. Судың көбі топыраққа сіңе ме, әлде жер бетімен аға ма?',
+          controls: [['Жауын мөлшері', ['Аз', 'Көп']], ['Жер беті', ['Шөп өскен топырақ', 'Асфальт']]],
+          choices: ['Судың көбі сіңеді', 'Судың көбі ағады'], measures: ['Топыраққа сіңген су', 'Жер бетімен аққан су'],
+          soil: 'Шөп өскен топырақ судың бір бөлігін сіңіреді. Осы модельде ол 3 бірлікке дейін сіңіре алады.',
+          asphalt: 'Бұл модельде асфальт су өткізбейді, сондықтан судың бәрі жер бетімен ағады.',
+          model: 'Жауын мөлшері шартты. Модельде буға айналу, жердің еңісі және шалшықта жиналған су есепке алынбайды.',
+          transfer: 'Жауын мөлшерін өзгертпей, жер бетін ауыстырыңыз. Аққан су қалай өзгерді? Неліктен?',
+        },
+      },
+      ru: {
+        title: 'Круговорот воды', intro: '4 класс · Естествознание. Выберите условия, сделайте прогноз и сравните его с результатом.',
+        predict: 'Ваш прогноз', pick: 'Выберите прогноз', run: 'Посмотреть результат', reset: 'Начать заново',
+        correct: 'Прогноз совпал с результатом модели.', retry: 'Сравните прогноз с результатом. Прочитайте объяснение и попробуйте ещё раз.', units: 'условных единиц',
+        heat: {
+          title: 'Тепло, испарение и конденсация', task: 'Появятся ли капли воды на поверхности? Измените температуру воды и поверхности.',
+          controls: [['Температура воды', ['Прохладная вода', 'Тёплая вода']], ['Поверхность, с которой соприкасается пар', ['Тёплая поверхность', 'Холодная поверхность']]],
+          choices: ['Капли не появятся', 'Капли появятся'], measures: ['Испарившаяся вода', 'Вода, собравшаяся на поверхности'],
+          warm: 'Из тёплой воды испарение идёт интенсивнее.', mild: 'Прохладная вода тоже испаряется, но в этой модели воды испаряется меньше.',
+          cool: 'Водяной пар конденсируется на холодной поверхности и образует капли.', noCool: 'В этой модели на тёплой поверхности капли не показаны.',
+          model: 'Шкала условная. Реальная конденсация зависит от влажности воздуха и температуры поверхности.',
+          transfer: 'Поменяйте только поверхность, сохранив температуру воды. Какой результат изменился и почему?',
+        },
+        rain: {
+          title: 'Куда уходит дождевая вода?', task: 'Выберите количество осадков и поверхность. Больше воды впитается или стечёт по поверхности?',
+          controls: [['Количество осадков', ['Мало', 'Много']], ['Поверхность', ['Почва с травой', 'Асфальт']]],
+          choices: ['Больше воды впитается', 'Больше воды стечёт'], measures: ['Вода, впитавшаяся в почву', 'Поверхностный сток'],
+          soil: 'Почва с травой впитывает часть воды. В этой модели она может впитать до 3 единиц.',
+          asphalt: 'В этой модели асфальт не пропускает воду, поэтому вся вода стекает по поверхности.',
+          model: 'Количество осадков условное. Модель не учитывает испарение, наклон и накопление воды в лужах.',
+          transfer: 'Поменяйте только поверхность, сохранив количество осадков. Как изменился сток и почему?',
+        },
+      },
+    };
+
+    const lang = "kk";
+    const t = labels[lang];
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    document.querySelector('#page-title').textContent = t.title;
+    document.querySelector('#page-intro').textContent = t.intro;
+
+    const models = {
+      heat(warm, cool) {
+        const evaporated = warm ? 3 : 1;
+        const condensed = cool ? Math.min(evaporated, 2) : 0;
+        return { values: [evaporated, condensed], prediction: cool ? 1 : 0,
+          explanation: `${warm ? t.heat.warm : t.heat.mild} ${cool ? t.heat.cool : t.heat.noCool}`, max: 3 };
+      },
+      rain(heavy, asphalt) {
+        const rain = heavy ? 8 : 4;
+        const infiltrated = asphalt ? 0 : Math.min(rain, 3);
+        const runoff = rain - infiltrated;
+        return { values: [infiltrated, runoff], prediction: runoff > infiltrated ? 1 : 0,
+          explanation: asphalt ? t.rain.asphalt : t.rain.soil, max: 8 };
+      },
+    };
+
+    function options(items) {
+      return items.map((item, index) => `<option value="${index}">${item}</option>`).join('');
+    }
+
+    for (const [id, run] of Object.entries(models)) {
+      const lesson = t[id];
+      const navLink = document.createElement('a');
+      navLink.href = `#${id}`;
+      navLink.textContent = lesson.title;
+      document.querySelector('#topics').append(navLink);
+      const section = document.createElement('section');
+      section.id = id;
+      section.setAttribute('aria-labelledby', `${id}-title`);
+      section.innerHTML = `<h2 id="${id}-title">${lesson.title}</h2><p>${lesson.task}</p>
+        <form><div class="controls">${lesson.controls.map(([label, values]) => `<label>${label}<select>${options(values)}</select></label>`).join('')}
+          <label>${t.predict}<select required><option value="">${t.pick}</option>${options(lesson.choices)}</select></label></div>
+          <div class="actions"><button type="submit">${t.run}</button><button type="reset">${t.reset}</button></div>
+        </form>
+        <div class="result" hidden>
+          ${lesson.measures.map((measure, index) => `<div class="measure"><span id="${id}-measure-${index}">${measure}</span><meter min="0" aria-labelledby="${id}-measure-${index}"></meter><span class="value"></span></div>`).join('')}
+          <p class="feedback" role="status"></p><p class="explain"></p><p class="transfer">${lesson.transfer}</p>
+        </div><p class="model">${lesson.model} (${t.units})</p>`;
+      document.querySelector('#simulations').append(section);
+      const form = section.querySelector('form');
+      const result = section.querySelector('.result');
+      const [first, second, predict] = form.querySelectorAll('select');
+      form.addEventListener('input', () => { result.hidden = true; });
+      form.addEventListener('reset', () => { result.hidden = true; });
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const model = run(first.value === '1', second.value === '1');
+        const meters = result.querySelectorAll('meter');
+        const values = result.querySelectorAll('.value');
+        model.values.forEach((value, i) => {
+          meters[i].max = model.max;
+          meters[i].value = value;
+          values[i].textContent = value;
+        });
+        result.querySelector('.explain').textContent = model.explanation;
+        result.hidden = false;
+        result.querySelector('.feedback').textContent = Number(predict.value) === model.prediction ? t.correct : t.retry;
+      });
+    }
+    if (location.hash === '#heat' || location.hash === '#rain') document.querySelector(location.hash).scrollIntoView();
+  </script>
+</body>
+</html>
