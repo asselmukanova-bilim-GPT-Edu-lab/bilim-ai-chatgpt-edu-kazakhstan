@@ -1,4 +1,6 @@
 const seminarSite = 'https://asselmukanova-bilim-gpt-edu-lab.github.io';
+const stemSite = `${seminarSite}/chatgpt-edu-seminar/stem-steam`;
+const stemPreview = 'presentations/interactive-materials/materials/stem-seminar';
 const slidesPerFile = 8;
 
 export const presentations = [
@@ -27,6 +29,24 @@ export const presentations = [
     source: 'presentations/assessment-5-11/secondary-5-11-kk.html#slide-1',
     originalLanguage: 'kk',
     count: 19
+  },
+  {
+    id: 'stem-ru',
+    title: { ru: 'STEM/STEAM с ChatGPT Edu', kk: 'ChatGPT Edu көмегімен STEM/STEAM' },
+    source: `${stemSite}/stem-chatgpt-edu.html#slide-1`,
+    preview: `${stemPreview}/stem-chatgpt-edu.html`,
+    originalLanguage: 'ru',
+    showLanguage: true,
+    count: 26
+  },
+  {
+    id: 'stem-kk',
+    title: { ru: 'STEM/STEAM с ChatGPT Edu', kk: 'ChatGPT Edu көмегімен STEM/STEAM' },
+    source: `${stemSite}/stem-chatgpt-edu-kk.html#slide-1`,
+    preview: `${stemPreview}/stem-chatgpt-edu-kk.html`,
+    originalLanguage: 'kk',
+    showLanguage: true,
+    count: 26
   },
   {
     id: 'interactive',
@@ -77,6 +97,59 @@ function create(tag, className, text) {
   return element;
 }
 
+function embeddedPreview(deck, stage) {
+  const frame = create('iframe', 'presentation-embedded-slide');
+  const width = 1280;
+  const minimumHeight = 720;
+  let visibleSlide;
+  frame.width = width;
+  frame.height = minimumHeight;
+  frame.loading = 'lazy';
+  frame.tabIndex = -1;
+  frame.setAttribute('sandbox', 'allow-same-origin');
+  frame.setAttribute('aria-hidden', 'true');
+  frame.setAttribute('inert', '');
+  const loaded = new Promise(resolve => {
+    frame.addEventListener('load', () => {
+      const previewDocument = frame.contentDocument;
+      const slides = [...previewDocument.querySelectorAll('main > .slide')];
+      if (!slides.length) { resolve([]); return; }
+      const style = previewDocument.createElement('style');
+      style.textContent = `
+        html, body { overflow: hidden !important; margin: 0 !important; }
+        body > header, body > footer, #progress { display: none !important; }
+        main { box-sizing: border-box; width: 100% !important; max-width: none !important; min-height: 0 !important; padding: 16px 28px !important; }
+        main > .slide { min-height: 0 !important; }
+      `;
+      previewDocument.head.append(style);
+      resolve(slides);
+    }, { once: true });
+  });
+  frame.src = deck.preview;
+
+  function fit() {
+    if (!visibleSlide) return;
+    const height = Math.max(minimumHeight, Math.ceil(visibleSlide.offsetTop + Math.max(visibleSlide.offsetHeight, visibleSlide.scrollHeight) + 16));
+    frame.height = height;
+    const scale = Math.min(stage.clientWidth / width, stage.clientHeight / height);
+    frame.style.setProperty('--preview-scale', scale);
+  }
+  new ResizeObserver(fit).observe(stage);
+
+  return {
+    element: frame,
+    async show(index, isCurrent) {
+      const slides = await loaded;
+      if (!isCurrent()) return;
+      if (!slides[index]) throw new Error('Embedded slide is missing');
+      slides.forEach((slide, position) => { slide.classList.toggle('active', position === index); });
+      visibleSlide = slides[index];
+      fit();
+      return { hash: `#slide-${index + 1}` };
+    }
+  };
+}
+
 function buildCard(deck, deckIndex) {
   let index = 0;
   let pointer = null;
@@ -85,14 +158,18 @@ function buildCard(deck, deckIndex) {
   let shownSlide;
   let stageState = 'loading';
   const card = create('article', 'presentation-card video-card');
+  card.id = `presentation-${deck.id}`;
   const stage = create('div', 'presentation-stage');
-  const image = create('img');
-  image.loading = 'lazy';
-  image.decoding = 'async';
-  image.draggable = false;
+  const embedded = deck.preview ? embeddedPreview(deck, stage) : null;
+  const media = embedded?.element || create('img');
+  if (!embedded) {
+    media.loading = 'lazy';
+    media.decoding = 'async';
+    media.draggable = false;
+  }
   const status = create('div', 'presentation-image-status');
   status.setAttribute('role', 'status');
-  stage.append(image, status);
+  stage.append(media, status);
 
   const controls = create('div', 'presentation-controls');
   const previous = create('button', null, '←');
@@ -119,16 +196,19 @@ function buildCard(deck, deckIndex) {
     const lang = language();
     const labels = copy[lang];
     const slideLabel = labels.slide + ' ' + (index + 1) + ' ' + labels.of + ' ' + deck.count;
-    heading.textContent = localText(deck.title, lang);
+    const languageNames = { ru: { ru: 'на русском', kk: 'на казахском' }, kk: { ru: 'орыс тілінде', kk: 'қазақ тілінде' } };
+    const mark = deck.showLanguage ? ` · ${languageNames[lang][deck.originalLanguage]}` : '';
+    heading.textContent = localText(deck.title, lang) + mark;
     stage.setAttribute('aria-label', heading.textContent + '. ' + slideLabel);
-    image.alt = shownSlide?.alt || heading.textContent + '. ' + slideLabel;
-    image.lang = deck.originalLanguage || lang;
+    if (embedded) media.title = heading.textContent + '. ' + slideLabel;
+    else media.alt = shownSlide?.alt || heading.textContent + '. ' + slideLabel;
+    media.lang = deck.originalLanguage || lang;
     previous.setAttribute('aria-label', labels.previous);
     next.setAttribute('aria-label', labels.next);
     counter.textContent = slideLabel;
     status.textContent = stageState === 'loading' ? labels.loading : labels.missing;
     status.hidden = stageState === 'ready';
-    image.hidden = stageState !== 'ready';
+    media.classList.toggle('presentation-media-pending', stageState !== 'ready');
     open.textContent = labels.open;
     const destination = new URL(deck.source, document.baseURI);
     if (deck.languageQuery) destination.searchParams.set('lang', lang);
@@ -145,18 +225,21 @@ function buildCard(deck, deckIndex) {
     updateLabels();
     previous.setAttribute('aria-disabled', String(index === 0));
     next.setAttribute('aria-disabled', String(index === deck.count - 1));
+    const isCurrent = () => request === activeRequest;
     try {
-      const slide = await previewSlide(deck, index, loadedLanguage);
-      if (request !== activeRequest) return;
-      const decoded = new Image();
-      decoded.src = slide.src;
-      await decoded.decode();
-      if (request !== activeRequest) return;
+      const slide = embedded ? await embedded.show(index, isCurrent) : await previewSlide(deck, index, loadedLanguage);
+      if (!isCurrent()) return;
+      if (!embedded) {
+        const decoded = new Image();
+        decoded.src = slide.src;
+        await decoded.decode();
+        if (!isCurrent()) return;
+        media.src = slide.src;
+      }
       shownSlide = slide;
-      image.src = slide.src;
       stageState = 'ready';
     } catch {
-      if (request !== activeRequest) return;
+      if (!isCurrent()) return;
       stageState = 'missing';
     }
     updateLabels();
