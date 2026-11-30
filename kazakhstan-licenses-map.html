@@ -26,7 +26,7 @@ SOFTWARE.
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Қазақстан өңірлеріндегі лицензиялар</title>
-<link rel="stylesheet" href="mektep-theme.css">
+<link rel="stylesheet" href="mektep-theme.css?v=region-background-1">
 <style>
 :root{color-scheme:light;--ink:var(--mektep-ink);--muted:var(--mektep-muted)}
 *{box-sizing:border-box}
@@ -35,9 +35,10 @@ main{width:100%;margin:0}
 
 .stage{
   position:relative;isolation:isolate;overflow:hidden;
-  background:radial-gradient(ellipse at 18% 32%,#dafaff,transparent 60%),
-    radial-gradient(ellipse at 86% 82%,#e7ddff,transparent 58%),linear-gradient(135deg,#f8faff,#f1f4ff);
+  background:var(--mektep-map-gradient);
 }
+#embedded-map:target,#embedded-map:target .stage{background:transparent}
+#embedded-map:target{overflow:hidden}
 svg{display:block;width:100%;height:auto;max-height:54rem}
 .face{cursor:pointer;stroke:#e9ffff;stroke-opacity:.78;stroke-width:1.25;stroke-linejoin:round;vector-effect:non-scaling-stroke;outline:none;transition:filter .15s,stroke .15s}
 .face.active,.face:focus-visible{stroke:#fff;stroke-width:2.5;filter:brightness(1.13) saturate(1.13)}
@@ -80,7 +81,7 @@ svg{display:block;width:100%;height:auto;max-height:54rem}
 @media(prefers-reduced-motion:reduce){.face{transition:none}}
 </style>
 </head>
-<body>
+<body id="embedded-map">
 <main>
   <section class="stage" aria-label="Қазақстанның интерактивті картасы">
     <label class="region-picker" for="map-region-picker">

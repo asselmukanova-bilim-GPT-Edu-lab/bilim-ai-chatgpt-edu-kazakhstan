@@ -15,8 +15,8 @@ function assetUrl(name, fragment = '') {
 
 const copy = {
   ru: {
-    pluginsPage:'Все плагины', social:'Социальные сети', promptGuide:'Руководство по промптам', menu:'Меню',
-    products:'ИИ-продукты', about:'О проекте', login:'Войти',
+    pluginsPage:'Все плагины', social:'Социальные сети', menu:'Меню',
+    products:'ИИ-продукты', about:'О проекте', login:'Войти', accountProfile:'Профиль учителя',
     contacts:'Контакты', whatsapp:'Написать в WhatsApp', telegram:'Открыть Telegram-бот', call:'Позвонить',
     title:'ChatGPT Edu для школ Казахстана',
     heroControls:{group:'Иллюстрации Bilim AI',previous:'Предыдущая иллюстрация',next:'Следующая иллюстрация',pause:'Приостановить автопрокрутку',play:'Возобновить автопрокрутку'},
@@ -32,11 +32,10 @@ const copy = {
     activation:'Ещё не активировали лицензию', activationGuide:'Открыть инструкцию по активации',
     haveAccess:'Уже пользуетесь ChatGPT Edu', firstPrompt:'Собрать первый промпт для урока',
     builderIntro:'Укажите тему и класс. Конструктор соберёт запрос для рабочего листа.', topic:'Тема урока', build:'Собрать промпт',
-    makePrompt:(topic, grade) => `Подготовь рабочий лист для ${grade} класса по теме «${topic}». Дай три задания: на понимание, применение и объяснение ответа. Укажи примерное время работы, затем добавь ответы и критерии для учителя.`,
+    builderUnavailable:'Не удалось открыть конструктор. Попробуйте открыть его снова.',
     mapLink:'Посмотреть статистику по регионам', mapTitle:'Статистика по регионам',
     mapFrame:'Интерактивная карта Казахстана', statisticsFull:'Открыть полный отчёт',
     grade:'Класс', selectGrade:'Выберите класс',
-    productsIntro:'Посмотрите, как каждый плагин помогает в конкретной задаче.',
     ustazGuide:'Как пользоваться Ustaz',
     ustazIntro:'Ustaz помогает подготовить КТП, КСП, рабочие листы, оценочные задания, презентации и интерактивные практикумы.',
     ustazSteps:[
@@ -117,7 +116,7 @@ const copy = {
     },
     aboutDescription:'Ресурсы по работе с ИИ для школ Казахстана.', team:'AI-методисты', statistics:'Статистика', support:'Методическая поддержка',
     webinars:'Записи вебинаров', seminars:'Семинар-практикум', presentations:'Подборка презентаций',
-    prompts:'Промпты', promptConstructor:'Конструктор промптов', practice:'Обмен опытом', championship:'Чемпионы Codex',
+    prompts:'Промпты', practice:'Обмен опытом', championship:'Чемпионы Codex',
     regulations:'Нормативные документы', curricula:'Типовые учебные программы',
     webinarTracks:['Вторничный практикум', 'Школы «Келешек Мектеп»', 'Школы «Дарын»'],
     webinarArchive:'Открыть общий каталог записей',
@@ -131,8 +130,8 @@ const copy = {
     school:'класс',
   },
   kk: {
-    pluginsPage:'Барлық плагиндер', social:'Әлеуметтік желілер', promptGuide:'Промпттар нұсқаулығы', menu:'Мәзір',
-    products:'ЖИ өнімдері', about:'Жоба туралы', login:'Кіру',
+    pluginsPage:'Барлық плагиндер', social:'Әлеуметтік желілер', menu:'Мәзір',
+    products:'ЖИ өнімдері', about:'Жоба туралы', login:'Кіру', accountProfile:'Мұғалім профилі',
     contacts:'Байланыс құралдары', whatsapp:'WhatsApp арқылы жазу', telegram:'Telegram-ботты ашу', call:'Қоңырау шалу',
     title:'Қазақстан мектептеріне арналған ChatGPT Edu',
     heroControls:{group:'Bilim AI иллюстрациялары',previous:'Алдыңғы сурет',next:'Келесі сурет',pause:'Суреттердің автоматты ауысуын кідірту',play:'Суреттердің автоматты ауысуын жалғастыру'},
@@ -148,11 +147,10 @@ const copy = {
     activation:'Лицензияны әлі белсендірмедіңіз бе?', activationGuide:'Белсендіру нұсқаулығын ашу',
     haveAccess:'ChatGPT Edu-ды қолданып жүрсіз бе?', firstPrompt:'Сабаққа арналған алғашқы промптты құрастыру',
     builderIntro:'Тақырып пен сыныпты көрсетіңіз. Макет жұмыс парағына арналған сұрау құрастырады.', topic:'Сабақ тақырыбы', build:'Промпт құрастыру',
-    makePrompt:(topic, grade) => `${grade}-сыныпқа «${topic}» тақырыбы бойынша жұмыс парағын дайында. Түсіну, қолдану және жауапты түсіндіруге арналған үш тапсырма ұсын. Орындау уақытын көрсетіп, мұғалімге жауаптар мен бағалау критерийлерін қос.`,
+    builderUnavailable:'Құрастырғыш ашылмады. Қайта ашып көріңіз.',
     mapLink:'Өңірлер бойынша статистиканы көру', mapTitle:'Өңірлер бойынша статистика',
     mapFrame:'Қазақстанның интерактивті картасы', statisticsFull:'Толық есепті ашу',
     grade:'Сынып', selectGrade:'Сыныпты таңдаңыз',
-    productsIntro:'Әр плагиннің нақты тапсырмада қалай көмектесетінін көріңіз.',
     ustazGuide:'Ustaz қолдану нұсқаулығы',
     ustazIntro:'Ustaz КТЖ, ҚМЖ, жұмыс парақтарын, бағалау тапсырмаларын, презентациялар мен интерактивті практикумдарды дайындауға көмектеседі.',
     ustazSteps:[
@@ -233,7 +231,7 @@ const copy = {
     },
     aboutDescription:'Қазақстан мектептерінде ЖИ қолдануға арналған ресурстар.', team:'AI-әдіскерлер', statistics:'Статистика', support:'Әдістемелік қолдау',
     webinars:'Вебинар жазбалары', seminars:'Семинар-практикум', presentations:'Презентациялар жинағы',
-    prompts:'Промпттар', promptConstructor:'Промпт құрастыру', practice:'Тәжірибемен бөлісу', championship:'Codex чемпиондары',
+    prompts:'Промпттар', practice:'Тәжірибемен бөлісу', championship:'Codex чемпиондары',
     regulations:'Нормативтік құжаттар', curricula:'Үлгілік оқу бағдарламалары',
     webinarTracks:['Сейсенбілік практикум', '«Келешек Мектеп» мектептері', '«Дарын» мектептері'],
     webinarArchive:'Жазбалардың жалпы каталогын ашу',
@@ -265,6 +263,11 @@ let lang = readLanguage();
 let t = copy[lang];
 const dialog = byId('dialog');
 const content = byId('dialog-content');
+const teacherAccountDialog = byId('teacher-account-dialog');
+const teacherAccountLink = byId('account');
+const accountsEnabled = document.body.hasAttribute('data-teacher-accounts');
+let accountFrame;
+let pendingMaterial;
 const projectMenu = byId('project-menu');
 const supportMenu = byId('support-menu');
 const navigation = byId('main-nav');
@@ -276,6 +279,7 @@ const heroCarousel = createFocusCarousel(document.querySelector('.focus-carousel
   heroDescriptions.forEach((description, index) => description.classList.toggle('is-current', index === active));
 });
 const webinarArchiveUrl = 'webinars.html';
+const promptConstructorUrl = 'https://asselmukanova-bilim-gpt-edu-lab.github.io/manual-on-prompts/#/create/builder';
 const powerBIReport = 'https://app.powerbi.com/view?r=eyJrIjoiYWIxNGIwMmMtNmQxMS00MWIwLTllMGYtNzQ3NzI0MWY1Mzk3IiwidCI6IjQ0YWY2MTM1LTFmMTYtNGU3ZS04MzViLTAwYWY1MTdkZTNmNyIsImMiOjl9&pageName=b29b129cdeed528605f2';
 
 function paint() {
@@ -290,9 +294,84 @@ function paint() {
     heroDescriptions[index].textContent = intro;
   });
   byId('close-dialog').setAttribute('aria-label', t.close);
+  byId('close-teacher-account').setAttribute('aria-label', t.close);
+  teacherAccountDialog.setAttribute('aria-label', t.accountProfile);
+  if (accountFrame) accountFrame.title = t.accountProfile;
   mapFrame.title = t.mapFrame;
   byId('product-list').innerHTML = products.map(p => `<article class="card"><h3>${p.name}</h3><p>${p[lang]}</p>
     <button id="${p.id}-guide" data-product-guide="${p.id}" class="button outline product-guide-button" type="button">${p.id === 'ustaz' ? t.ustazGuide : t[p.id].label}</button></article>`).join('');
+}
+
+async function teacherSession() {
+  const response = await fetch(new URL('api/account', document.baseURI), { cache: 'no-store' });
+  if (!response.ok) throw new Error('Account service unavailable');
+  return response.json();
+}
+
+function syncAccountLink(session) {
+  teacherAccountLink.dataset.t = session.profile ? 'accountProfile' : 'login';
+  teacherAccountLink.textContent = t[teacherAccountLink.dataset.t];
+}
+
+function openTeacherAccount(material) {
+  if (teacherAccountDialog.open) return;
+  pendingMaterial = material;
+  accountFrame = document.createElement('iframe');
+  accountFrame.className = 'teacher-account-frame';
+  accountFrame.title = t.accountProfile;
+  accountFrame.src = new URL('account/?view=modal', document.baseURI).href;
+  teacherAccountDialog.append(accountFrame);
+  teacherAccountDialog.showModal();
+}
+
+function closeTeacherAccount() {
+  teacherAccountDialog.close();
+  accountFrame?.remove();
+  teacherAccountDialog.style.removeProperty('--teacher-account-height');
+  accountFrame = undefined;
+  pendingMaterial = undefined;
+}
+
+async function withTeacherAccount(material) {
+  if (!accountsEnabled) return material();
+  const session = await teacherSession().catch(() => null);
+  if (session) syncAccountLink(session);
+  if (session?.profile) return material();
+  openTeacherAccount(material);
+}
+
+byId('close-teacher-account').addEventListener('click', closeTeacherAccount);
+teacherAccountDialog.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeTeacherAccount();
+});
+window.addEventListener('message', async event => {
+  if (!accountFrame || event.origin !== location.origin || event.source !== accountFrame.contentWindow) return;
+  const { type, height } = event.data || {};
+  if (type === 'bilim-account-size' && Number.isFinite(height) && height > 0) {
+    teacherAccountDialog.style.setProperty('--teacher-account-height', `${height}px`);
+  } else if (type === 'bilim-account-close') {
+    closeTeacherAccount();
+  } else if (type === 'bilim-account-session') {
+    const frame = accountFrame;
+    const session = await teacherSession().catch(() => null);
+    if (accountFrame !== frame || !session) return;
+    syncAccountLink(session);
+    if (session.profile && pendingMaterial) {
+      const material = pendingMaterial;
+      closeTeacherAccount();
+      material();
+    }
+  }
+});
+
+if (accountsEnabled) {
+  teacherAccountLink.hidden = false;
+  teacherAccountLink.addEventListener('click', event => {
+    event.preventDefault();
+    openTeacherAccount();
+  });
+  teacherSession().then(syncAccountLink).catch(() => {});
 }
 
 function show(title, markup) {
@@ -349,6 +428,10 @@ byId('product-list').addEventListener('click', event => {
   const trigger = event.target.closest('[data-product-guide]');
   if (!trigger) return;
   const product = products.find(item => item.id === trigger.dataset.productGuide);
+  openProductGuide(product);
+});
+
+function openProductGuide(product) {
   const isUstaz = product.id === 'ustaz';
   const guide = isUstaz ? {intro:t.ustazIntro,steps:t.ustazSteps,open:t.openUstaz,prompts:t.ustazPrompts} : t[product.id];
   const integration = isUstaz ? t.ustazBilimClass : null;
@@ -377,9 +460,14 @@ byId('product-list').addEventListener('click', event => {
       copyPrompt(example.querySelector('.prompt').textContent, example.querySelector('[role="status"]'));
     });
   });
-});
+}
 
-function openFirstPrompt() {
+async function openFirstPrompt() {
+  const constructor = await import('./prompt-constructor.js').catch(() => null);
+  if (!constructor) {
+    show(t.firstPrompt, `<p class="dialog-text" role="status">${t.builderUnavailable}</p>`);
+    return;
+  }
   show(t.firstPrompt, `<p class="dialog-text">${t.builderIntro}</p>
     <form class="prompt-form" id="builder-form">
       <label class="form-label">${t.topic}<input id="builder-topic" required maxlength="100"></label>
@@ -393,7 +481,7 @@ function openFirstPrompt() {
     if (!topic) { byId('builder-topic').focus(); return; }
     byId('builder-result').hidden = false;
     byId('builder-status').textContent = '';
-    byId('built-prompt').textContent = t.makePrompt(topic, byId('builder-grade').value);
+    byId('built-prompt').textContent = constructor.makePrompt(lang, topic, byId('builder-grade').value);
   });
   byId('copy-built').addEventListener('click', () => copyPrompt(byId('built-prompt').textContent, byId('builder-status')));
 }
@@ -445,11 +533,13 @@ supportMenu.addEventListener('click', event => {
   openSupportSection(item.dataset.support);
 });
 function openSupportSection(key) {
-  if (key === 'promptConstructor') { openFirstPrompt(); return; }
+  if (key === 'promptConstructor') {
+    withTeacherAccount(() => location.assign(promptConstructorUrl));
+    return;
+  }
   if (key === 'webinars') {
     show(t.webinars, `<ul class="guide-steps">${t.webinarTracks.map(track => `<li>${track}</li>`).join('')}</ul>
-      <a class="button primary" href="${webinarArchiveUrl}" target="_blank" rel="noopener">${t.webinarArchive}</a>`);
-    return;
+      <a class="button primary" href="${webinarArchiveUrl}" data-teacher-material>${t.webinarArchive}</a>`);
   }
 }
 function openProjectGuide(title, steps, link, label) {
@@ -469,7 +559,7 @@ byId('access').addEventListener('click', () => {
       <section class="start-option"><h3>${t.activation}</h3><a class="button primary" href="${assetUrl('activation-' + lang + '.pdf')}" target="_blank" rel="noopener">${t.activationGuide}<span class="file-type">PDF</span></a></section>
       <section class="start-option"><h3>${t.haveAccess}</h3><button id="first-prompt" type="button" class="button outline">${t.firstPrompt}</button></section>
     </div>`);
-  byId('first-prompt').addEventListener('click', openFirstPrompt);
+  byId('first-prompt').addEventListener('click', () => withTeacherAccount(openFirstPrompt));
 });
 byId('close-dialog').addEventListener('click', () => dialog.close());
 
@@ -478,7 +568,7 @@ function fitMap() {
   mapObserver?.disconnect();
   const map = mapFrame.contentDocument?.querySelector('main');
   if (!map) return;
-  const resize = () => { mapFrame.style.height = `${Math.ceil(map.getBoundingClientRect().height) + 2}px`; };
+  const resize = () => { mapFrame.style.height = `${Math.ceil(map.getBoundingClientRect().height)}px`; };
   resize();
   mapObserver = new ResizeObserver(resize);
   mapObserver.observe(map);
@@ -486,13 +576,31 @@ function fitMap() {
 mapFrame.addEventListener('load', fitMap);
 fitMap();
 
-fetch(new URL('api/account', document.baseURI), { credentials: 'omit' })
-  .then(response => {
-    if (response.ok && response.headers.get('content-type')?.includes('application/json')) byId('account').hidden = false;
-  })
-  .catch(() => { /* Static hosting does not provide the account service. */ });
 
 paint();
+if (accountsEnabled) {
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-teacher-material]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setMobileMenu(false);
+    withTeacherAccount(() => location.assign(link.href));
+  });
+
+  const home = new URL(location.href);
+  const material = home.searchParams.get('material');
+  if (material) {
+    const target = URL.parse(material, home);
+    const materialLinks = [...document.querySelectorAll('a[data-teacher-material]')];
+    if (target?.origin === home.origin && materialLinks.some(link => new URL(link.href).pathname === target.pathname)) {
+      target.hash = home.hash;
+      home.searchParams.delete('material');
+      home.hash = '';
+      history.replaceState(history.state, '', home);
+      withTeacherAccount(() => location.replace(target));
+    }
+  }
+}
 createLanguageMenu(byId('language'), nextLanguage => {
   lang = nextLanguage;
   try { localStorage.setItem('bilim-ai-language', lang); } catch { /* Language is still applied for this visit. */ }

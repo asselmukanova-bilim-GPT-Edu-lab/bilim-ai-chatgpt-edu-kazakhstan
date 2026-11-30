@@ -21,6 +21,8 @@
   --mektep-accent: #754bff;
   --mektep-accent-hover: #5e35f2;
   --mektep-gradient: linear-gradient(135deg, #29272f 0%, #4a2ea6 55%, #754bff 100%);
+  --mektep-map-gradient: radial-gradient(ellipse at 18% 32%, #dafaff, transparent 60%),
+    radial-gradient(ellipse at 86% 82%, #e7ddff, transparent 58%), linear-gradient(135deg, #f8faff, #f1f4ff);
   --mektep-shadow: 0 8px 26px rgb(70 45 150 / 9%);
   --mektep-radius: 1rem;
   --mektep-control-radius: .625rem;

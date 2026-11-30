@@ -1,0 +1,41 @@
+.site-back {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .45rem;
+  min-block-size: 44px;
+  padding-inline: .55rem;
+  border-radius: var(--mektep-control-radius);
+  color: var(--mektep-accent-hover);
+  font: 600 .9375rem/1.2 var(--mektep-font);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-back::before {
+  content: '';
+  width: .45rem;
+  height: .45rem;
+  border-block-end: 1.5px solid currentColor;
+  border-inline-start: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.site-back:hover { background: var(--mektep-pale); }
+.site-back + a { margin-inline-end: auto; }
+
+html[lang="kk"] .site-back span[lang="ru"],
+html:not([lang="kk"]) .site-back span[lang="kk"] { display: none; }
+
+.account-header:has(.site-back) { gap: clamp(.4rem, 1.5vw, 1rem); }
+.account-header .site-back { color: var(--mektep-paper); }
+.account-header .site-back:hover { background: rgb(255 255 255 / 14%); }
+
+@media (max-width: 22rem) {
+  .site-back { gap: .3rem; padding-inline: .375rem; }
+  .site-header .header-inner:has(.site-back) .brand { flex: 0 0 auto; }
+  .site-header .header-inner:has(.site-back) .brand-logo { height: 1.375rem; }
+  .site-header .header-inner:has(.site-back) .menu-toggle { padding-inline: .4rem; }
+  .header-inner:has(.site-back) .language-picker summary { gap: .25rem; padding-inline: .3rem; font-size: .875rem; }
+  .header-inner:has(.site-back) .language-chevron { display: none; }
+}

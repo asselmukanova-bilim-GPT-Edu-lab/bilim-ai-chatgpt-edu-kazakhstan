@@ -6,12 +6,12 @@
   <meta name="description" content="Школьные плагины, инструкции, промпты и записи практикумов ChatGPT Edu для педагогов Казахстана.">
   <title>BilimAI Mektep</title>
   <link rel="icon" type="image/png" href="assets/bilim-ai-logo-symbol.png">
-  <link rel="stylesheet" href="mektep-theme.css">
-  <link rel="stylesheet" href="mektep-home.css?v=guide-layout-2">
+  <link rel="stylesheet" href="mektep-theme.css?v=region-background-1">
+  <link rel="stylesheet" href="mektep-home.css?v=prompts-menu-1">
   <link rel="stylesheet" href="focus-carousel.css">
   <script src="language-menu.js" defer></script>
   <script src="focus-carousel.js" defer></script>
-  <script src="mektep-home.js?v=guide-layout-2" defer></script>
+  <script src="mektep-home.js?v=teacher-account-6" defer></script>
 </head>
 <body id="top">
   <header class="site-header">
@@ -32,17 +32,9 @@
           <summary><span data-t="support">Методическая поддержка</span></summary>
           <ul class="nav-dropdown">
             <li><button type="button" data-support="webinars" data-t="webinars">Записи вебинаров</button></li>
-            <li><a href="administrative-support.html" data-t="seminars">Семинар-практикум</a></li>
-            <li><a href="administrative-support.html#presentations-title" data-t="presentations">Подборка презентаций</a></li>
-            <li>
-              <details class="prompt-menu">
-                <summary data-t="prompts">Промпты</summary>
-                <div class="prompt-menu-items">
-                  <button type="button" data-support="promptConstructor" data-t="promptConstructor">Конструктор промптов</button>
-                  <a href="https://asselmukanova-bilim-gpt-edu-lab.github.io/manual-on-prompts/" data-t="promptGuide">Руководство по промптам</a>
-                </div>
-              </details>
-            </li>
+            <li><a href="administrative-support.html" data-teacher-material data-t="seminars">Семинар-практикум</a></li>
+            <li><a href="administrative-support.html#presentations-title" data-teacher-material data-t="presentations">Подборка презентаций</a></li>
+            <li><button type="button" data-support="promptConstructor" data-t="prompts">Промпты</button></li>
             <li><a href="social.html" data-t="practice">Обмен опытом</a></li>
             <li><a href="codex-challenge.html" data-t="championship">Чемпионы Codex</a></li>
             <li><a href="materials.html" data-t="regulations">Нормативные документы</a></li>
@@ -102,23 +94,26 @@
       </div>
     </section>
 
-    <section class="wrap map-section" id="region-map" aria-labelledby="map-title">
-      <div class="section-heading">
-        <h2 id="map-title" data-t="mapTitle">Статистика по регионам</h2>
-      </div>
-      <iframe id="map-frame" title="Интерактивная карта Казахстана" src="kazakhstan-licenses-map.html?v=20261130-1"></iframe>
-      <p class="map-footer"><a class="link-button" href="statistics.html" data-t="statisticsFull">Открыть полный отчёт</a></p>
-    </section>
-
-    <div id="resources">
-      <section class="wrap product-section" id="products" aria-labelledby="products-title">
-        <div class="section-heading">
-          <h2 id="products-title" data-t="products">ИИ-продукты</h2>
-          <p data-t="productsIntro">Посмотрите, как каждый плагин помогает в конкретной задаче.</p>
+    <div class="regional-content">
+      <section class="map-section" id="region-map" aria-labelledby="map-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <h2 id="map-title" data-t="mapTitle">Статистика по регионам</h2>
+          </div>
+          <iframe id="map-frame" title="Интерактивная карта Казахстана" src="kazakhstan-licenses-map.html?v=region-background-2#embedded-map"></iframe>
+          <p class="map-footer"><a class="link-button" href="statistics.html" data-t="statisticsFull">Открыть полный отчёт</a></p>
         </div>
-        <div id="product-list" class="card-grid"></div>
-        <a class="link-button product-library" href="plugins.html" data-t="pluginsPage">Все плагины</a>
       </section>
+
+      <div id="resources">
+        <section class="wrap product-section" id="products" aria-labelledby="products-title">
+          <div class="section-heading">
+            <h2 id="products-title" data-t="products">ИИ-продукты</h2>
+          </div>
+          <div id="product-list" class="card-grid"></div>
+          <a class="link-button product-library" href="plugins.html" data-t="pluginsPage">Все плагины</a>
+        </section>
+      </div>
     </div>
   </main>
 
@@ -134,9 +129,9 @@
         <a href="statistics.html" data-t="statistics">Статистика</a>
       </section>
       <section class="footer-links">
-        <h2><a href="administrative-support.html" data-t="support">Методическая поддержка</a></h2>
-        <a href="webinars.html" data-t="webinars">Записи вебинаров</a>
-        <a href="administrative-support.html#presentations-title" data-t="presentations">Подборка презентаций</a>
+        <h2><a href="administrative-support.html" data-teacher-material data-t="support">Методическая поддержка</a></h2>
+        <a href="webinars.html" data-teacher-material data-t="webinars">Записи вебинаров</a>
+        <a href="administrative-support.html#presentations-title" data-teacher-material data-t="presentations">Подборка презентаций</a>
       </section>
       <section class="footer-links">
         <h2 data-t="contacts">Контакты</h2>
@@ -149,6 +144,9 @@
   <dialog id="dialog" aria-labelledby="dialog-title">
     <button type="button" class="close" id="close-dialog" aria-label="Закрыть">×</button>
     <div id="dialog-content"></div>
+  </dialog>
+  <dialog id="teacher-account-dialog" aria-label="Аккаунт учителя">
+    <button type="button" class="close" id="close-teacher-account" aria-label="Закрыть">×</button>
   </dialog>
 </body>
 </html>

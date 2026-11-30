@@ -45,6 +45,14 @@ export const presentations = [
     source: 'presentations/interactive-materials/index.html#slide-1',
     languageQuery: true,
     count: 34
+  },
+  {
+    id: 'functional-literacy',
+    title: { ru: 'Функциональная грамотность с ChatGPT Edu', kk: 'ChatGPT Edu көмегімен функционалдық сауаттылық' },
+    source: 'presentations/functional-literacy-2026-12-01/index.html',
+    embedded: true,
+    fragment: (index, lang) => `${index + 1}-${lang}`,
+    count: 44
   }
 ];
 
@@ -88,11 +96,16 @@ function create(tag, className, text) {
   return element;
 }
 
-function embeddedPreview(source, stage) {
+function sourceFor(deck, lang) {
+  return typeof deck.source === 'string' ? deck.source : localText(deck.source, lang);
+}
+
+function embeddedPreview(source, stage, lang) {
   const frame = create('iframe', 'presentation-embedded-slide');
   const width = 1280;
   const minimumHeight = 720;
   let visibleSlide;
+  let fixedStage;
   frame.width = width;
   frame.height = minimumHeight;
   frame.loading = 'lazy';
@@ -103,10 +116,23 @@ function embeddedPreview(source, stage) {
   const loaded = new Promise(resolve => {
     frame.addEventListener('load', () => {
       const previewDocument = frame.contentDocument;
-      const slides = previewDocument ? [...previewDocument.querySelectorAll('main > .slide')] : [];
+      fixedStage = previewDocument?.querySelector('#viewport > #stage');
+      const slides = previewDocument ? [...previewDocument.querySelectorAll(fixedStage ? '#stage > .slide' : 'main > .slide')] : [];
       if (!slides.length) { resolve([]); return; }
+      if (fixedStage) {
+        previewDocument.documentElement.lang = lang;
+        previewDocument.body.classList.toggle('lang-kz', lang === 'kk');
+        previewDocument.body.classList.toggle('lang-ru', lang === 'ru');
+      }
       const style = previewDocument.createElement('style');
-      style.textContent = `
+      style.textContent = fixedStage ? `
+        html, body { overflow: hidden !important; margin: 0 !important; }
+        body > :not(#viewport, svg) { display: none !important; }
+        #viewport { inset: 0 !important; display: block !important; }
+        #stage { transform: none !important; }
+        #stage > .slide { transition: none !important; }
+        #stage .active .r { opacity: 1 !important; transform: none !important; transition: none !important; }
+      ` : `
         html, body { overflow: hidden !important; margin: 0 !important; }
         body > header, body > footer, #progress { display: none !important; }
         main { box-sizing: border-box; width: 100% !important; max-width: none !important; min-height: 0 !important; padding: 16px 28px !important; }
@@ -120,7 +146,8 @@ function embeddedPreview(source, stage) {
 
   function fit() {
     if (!visibleSlide) return;
-    const height = Math.max(minimumHeight, Math.ceil(visibleSlide.offsetTop + Math.max(visibleSlide.offsetHeight, visibleSlide.scrollHeight) + 16));
+    const height = fixedStage ? minimumHeight
+      : Math.max(minimumHeight, Math.ceil(visibleSlide.offsetTop + Math.max(visibleSlide.offsetHeight, visibleSlide.scrollHeight) + 16));
     frame.height = height;
     const scale = Math.min(stage.clientWidth / width, stage.clientHeight / height);
     frame.style.setProperty('--preview-scale', scale);
@@ -201,10 +228,9 @@ function buildCard(deck, deckIndex) {
     status.hidden = stageState === 'ready';
     media.classList.toggle('presentation-media-pending', stageState !== 'ready');
     open.textContent = labels.open;
-    const source = typeof deck.source === 'string' ? deck.source : localText(deck.source, lang);
-    const destination = new URL(source, document.baseURI);
+    const destination = new URL(sourceFor(deck, lang), document.baseURI);
     if (deck.languageQuery) destination.searchParams.set('lang', lang);
-    if (deck.embedded) destination.hash = `slide-${index + 1}`;
+    if (deck.embedded) destination.hash = deck.fragment?.(index, lang) || `slide-${index + 1}`;
     else if (shownSlide?.hash) destination.hash = shownSlide.hash;
     open.href = destination.href;
   }
@@ -217,7 +243,7 @@ function buildCard(deck, deckIndex) {
     if (deck.embedded) {
       embedded = previews.get(loadedLanguage);
       if (!embedded) {
-        embedded = embeddedPreview(localText(deck.source, loadedLanguage), stage);
+        embedded = embeddedPreview(sourceFor(deck, loadedLanguage), stage, loadedLanguage);
         previews.set(loadedLanguage, embedded);
         stage.prepend(embedded.element);
       }
