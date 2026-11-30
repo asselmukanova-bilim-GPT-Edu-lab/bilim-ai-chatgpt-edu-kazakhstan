@@ -308,16 +308,27 @@ async function copyPrompt(prompt, status) {
 }
 
 function guidePromptExamples(items, group, openFirst = false) {
-  return items.map(({title, text, demo, demoTitle, demoPage = 'ustaz-simulations.html'}, index) => `<details name="${group}"${openFirst && index === 0 ? ' open' : ''}>
-    <summary>${title}</summary>
-    <div class="ustaz-example-content"><p class="prompt">${text}</p>
+  const controls = items.map(({title}, index) => `<button type="button" class="guide-prompt-toggle" id="${group}-toggle-${index}" aria-controls="${group}-prompt-${index}" aria-expanded="${openFirst && index === 0}">${title}</button>`).join('');
+  const panels = items.map(({text, demo, demoTitle, demoPage = 'ustaz-simulations.html'}, index) => `<div class="ustaz-example-content guide-prompt-panel" id="${group}-prompt-${index}" role="region" aria-labelledby="${group}-toggle-${index}"${openFirst && index === 0 ? '' : ' hidden'}>
+      <p class="prompt">${text}</p>
       <div class="ustaz-example-actions">
         <button class="button outline" type="button">${t.copy}</button>
       </div><p class="feedback" role="status"></p>
       ${demo ? `<p class="ustaz-demo">${t.simulationDemo} — <strong>${demoTitle}</strong><br><a class="link-button" href="${assetUrl(demoPage + ':' + lang, demo)}" target="_blank" rel="noopener" aria-label="${t.simulationOpen} — ${demoTitle}">${t.simulationOpen}</a></p>` : ''}
-    </div>
-  </details>`).join('');
+    </div>`).join('');
+  return `<div class="guide-prompt-group"><div class="guide-prompt-grid">${controls}</div>${panels}</div>`;
 }
+
+content.addEventListener('click', event => {
+  const control = event.target.closest('.guide-prompt-toggle');
+  if (!control) return;
+  const shouldOpen = control.getAttribute('aria-expanded') === 'false';
+  control.closest('.guide-prompt-grid').querySelectorAll('.guide-prompt-toggle').forEach(button => {
+    const expanded = button === control && shouldOpen;
+    button.setAttribute('aria-expanded', String(expanded));
+    byId(button.getAttribute('aria-controls')).hidden = !expanded;
+  });
+});
 
 byId('product-list').addEventListener('click', event => {
   const trigger = event.target.closest('[data-product-guide]');
