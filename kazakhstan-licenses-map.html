@@ -26,26 +26,31 @@ SOFTWARE.
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Қазақстан өңірлеріндегі лицензиялар</title>
+<link rel="stylesheet" href="mektep-theme.css">
 <style>
-:root{color-scheme:light;--ink:#17205b;--muted:#485580;--royal:#3027ec;--cyan:#08b4e2}
+:root{color-scheme:light;--ink:var(--mektep-ink);--muted:var(--mektep-muted)}
 *{box-sizing:border-box}
-body{margin:0;background:#f9faff;color:var(--ink);font:15px/1.5 Inter,"Segoe UI",sans-serif}
+body{margin:0;background:var(--mektep-surface);color:var(--ink);font:15px/1.5 var(--mektep-font)}
 main{width:100%;margin:0}
 
-.stage{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 18% 32%,#dafaff 0,transparent 60%),radial-gradient(ellipse at 86% 82%,#e7ddff 0,transparent 58%),linear-gradient(135deg,#f8faff,#f1f4ff)}
+.stage{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse at 18% 32%,#dafaff,transparent 60%),
+    radial-gradient(ellipse at 86% 82%,#e7ddff,transparent 58%),linear-gradient(135deg,#f8faff,#f1f4ff);
+}
 svg{display:block;width:100%;height:auto;max-height:54rem}
-.face{cursor:pointer;stroke:#e9ffff;stroke-opacity:.83;stroke-width:1.25;stroke-linejoin:round;vector-effect:non-scaling-stroke;outline:none;transition:filter .15s,stroke .15s}
+.face{cursor:pointer;stroke:#e9ffff;stroke-opacity:.78;stroke-width:1.25;stroke-linejoin:round;vector-effect:non-scaling-stroke;outline:none;transition:filter .15s,stroke .15s}
 .face.active,.face:focus-visible{stroke:#fff;stroke-width:2.5;filter:brightness(1.13) saturate(1.13)}
 .depth,.label,.cityDot{pointer-events:none}
-.label{fill:#fff;font:600 7px/1 Inter,"Segoe UI",sans-serif;text-anchor:middle;paint-order:stroke;stroke:#202892a8;stroke-width:1.65;stroke-linejoin:round}
+.label{fill:#fff;font:600 7px/1 var(--mektep-font);text-anchor:middle;paint-order:stroke;stroke:#202892;stroke-width:1.65;stroke-linejoin:round}
 .label.cityLabel{font-size:6.4px;text-anchor:start}
 .city{cursor:pointer;outline:none}.city .hit{fill:transparent}.cityDot{fill:#fff;stroke:#3027ec;stroke-width:1.35;vector-effect:non-scaling-stroke}.city.active .cityDot,.city:focus-visible .cityDot{fill:#8afaff;stroke:#1d168f;stroke-width:2.1}
 .details{
   position:absolute;inset:clamp(12px,1.6vw,24px) auto auto clamp(12px,1.6vw,24px);
   z-index:1;width:min(15rem,calc(100% - 2rem));padding:9px 12px;
-  border:1px solid #fff;border-radius:4px 4px 8px 4px;
-  background:linear-gradient(150deg,#fff 30%,#f5f6fb);
-  box-shadow:2px 7px 15px #18236026,7px 12px 23px -16px #18236080;
+  border:1px solid var(--mektep-line);border-radius:var(--mektep-control-radius);
+  background:var(--mektep-paper);
+  box-shadow:var(--mektep-shadow);
   pointer-events:none;
 }
 .details strong{display:block;margin-bottom:5px;text-align:center;font-size:.9375rem;font-weight:750;line-height:1.2}
@@ -64,7 +69,7 @@ svg{display:block;width:100%;height:auto;max-height:54rem}
   }
   .region-picker select{
     width:100%;min-width:0;min-height:44px;padding:.45rem .65rem;
-    border:1px solid #bfc9ea;border-radius:.75rem;
+    border:1px solid var(--mektep-line);border-radius:var(--mektep-control-radius);
     color:var(--ink);background:#fff;font:inherit;font-size:1rem;
   }
   .areaLabel,.cityLabel{display:none}
@@ -85,18 +90,40 @@ svg{display:block;width:100%;height:auto;max-height:54rem}
       </select>
     </label>
     <div class="map-frame">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-13 -24 628 378" role="group" aria-label="Қазақстан">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-13 -24 628 391" role="group" aria-label="Қазақстан">
         <defs id="defs">
-          <linearGradient id="depth-fill" x1="0" x2=".65" y1="0" y2="1"><stop stop-color="#20c6f0" stop-opacity=".52"/><stop offset=".56" stop-color="#3269f0" stop-opacity=".72"/><stop offset="1" stop-color="#3824df" stop-opacity=".86"/></linearGradient>
-          <linearGradient id="reflection" x1=".06" x2=".68" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".44"/><stop offset=".36" stop-color="#d6fdff" stop-opacity=".11"/><stop offset=".47" stop-color="#ebfaff" stop-opacity="0"/><stop offset=".84" stop-color="#b4d3ff" stop-opacity="0"/><stop offset="1" stop-color="#afe2ff" stop-opacity=".38"/></linearGradient>
-          <clipPath id="silhouette"><path id="outline"/></clipPath>
-          <filter id="shadow" x="-15%" y="-30%" width="130%" height="175%"><feGaussianBlur stdDeviation="4.5"/></filter>
+          <path id="outline"/>
+          <clipPath id="silhouette"><use href="#outline"/></clipPath>
+          <linearGradient id="depth-fill" x1="0" x2=".65" y1="0" y2="1">
+            <stop stop-color="#268df1"/><stop offset=".58" stop-color="#344ade"/><stop offset="1" stop-color="#291eaa"/>
+          </linearGradient>
+          <linearGradient id="edge-refraction" x1="0" x2=".25" y1="0" y2="1">
+            <stop stop-color="#b7f7ff"/><stop offset=".38" stop-color="#52c4f7"/><stop offset=".72" stop-color="#407af2"/><stop offset="1" stop-color="#6371f1"/>
+          </linearGradient>
+          <linearGradient id="surface-light" x1="0" x2=".3" y1="0" y2="1">
+            <stop stop-color="#eaffff" stop-opacity=".30"/><stop offset=".44" stop-color="#eaffff" stop-opacity="0"/><stop offset=".77" stop-color="#c4f2ff" stop-opacity="0"/><stop offset="1" stop-color="#b1dfff" stop-opacity=".22"/>
+          </linearGradient>
+          <linearGradient id="reflection" x1="30" x2="320" y1="25" y2="310" gradientUnits="userSpaceOnUse">
+            <stop offset=".26" stop-color="#efffff" stop-opacity="0"/>
+            <stop offset=".385" stop-color="#efffff" stop-opacity=".14"/>
+            <stop offset=".426" stop-color="#fff" stop-opacity=".33"/>
+            <stop offset=".454" stop-color="#efffff" stop-opacity=".15"/>
+            <stop offset=".525" stop-color="#e5fbff" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="shadow" x="-15%" y="-30%" width="130%" height="175%"><feGaussianBlur stdDeviation="6"/></filter>
         </defs>
-        <path id="shadow-path" class="depth" transform="translate(1 15)" fill="#4738d9" opacity=".20" filter="url(#shadow)"/>
-        <path id="glass-base" class="depth" transform="translate(0 8)" fill="url(#depth-fill)" stroke="#5c61e8" stroke-width="2.3" stroke-linejoin="round"/>
-        <path id="glass-edge" class="depth" transform="translate(0 4)" fill="url(#depth-fill)" stroke="#b7edff" stroke-opacity=".78" stroke-width="1.3" stroke-linejoin="round"/>
+        <g class="depth" stroke-linejoin="round" aria-hidden="true">
+          <use href="#outline" transform="translate(2 20)" fill="#233e98" opacity=".28" filter="url(#shadow)"/>
+          <use href="#outline" transform="translate(0 14)" fill="url(#depth-fill)" stroke="#3c4acf" stroke-width="1.4"/>
+          <use href="#outline" transform="translate(0 11)" fill="url(#edge-refraction)" stroke="#87abff" stroke-width="1.15"/>
+          <use href="#outline" transform="translate(0 8)" fill="url(#depth-fill)" stroke="#82d9ff" stroke-opacity=".66" stroke-width="1.0"/>
+          <use href="#outline" transform="translate(0 4)" fill="url(#edge-refraction)" stroke="#dbfbff" stroke-opacity=".9" stroke-width="1.15"/>
+        </g>
         <g id="faces"></g>
-        <rect class="depth" x="0" y="0" width="600" height="340" fill="url(#reflection)" clip-path="url(#silhouette)"/>
+        <g class="depth" clip-path="url(#silhouette)" aria-hidden="true">
+          <rect x="-13" y="-24" width="628" height="391" fill="url(#surface-light)"/>
+          <rect x="-13" y="-24" width="628" height="391" fill="url(#reflection)"/>
+        </g>
         <g id="cities"></g>
         <g id="labels" aria-hidden="true"></g>
       </svg>
@@ -178,14 +205,12 @@ function svgNode(tag, attributes, parent) {
 for (const [index, colors] of palette.entries()) {
   const gradient = svgNode('linearGradient', {id:'glass-'+index,x1:'.06',y1:0,x2:'.85',y2:1}, defs);
   for (const [offset, color] of colors.entries()) {
-    svgNode('stop', {offset:[0,.53,1][offset],'stop-color':color,'stop-opacity':.9}, gradient);
+    svgNode('stop', {offset:[0,.53,1][offset],'stop-color':color}, gradient);
   }
 }
 
 const outline = regions.filter(([id]) => !cityIds.has(id)).map(([, , , path]) => path).join(' ');
-for (const id of ['outline', 'shadow-path', 'glass-base', 'glass-edge']) {
-  document.getElementById(id).setAttribute('d', outline);
-}
+document.getElementById('outline').setAttribute('d', outline);
 
 function bind(node, id) {
   node.setAttribute('role', 'button');

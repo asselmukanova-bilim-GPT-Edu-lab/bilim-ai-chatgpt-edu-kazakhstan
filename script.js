@@ -20,6 +20,7 @@ const ruToKk = {
   'О нас': 'Біз туралы',
   'Материалы': 'Материалдар',
   'Комьюнити': 'Қауымдастық',
+  'Войти': 'Кіру',
   'Единое пространство': 'Біртұтас кеңістік',
   'Bilim AI и ChatGPT EDU': 'Bilim AI және ChatGPT EDU',
   'Инструменты, методические материалы, обучение и профессиональное сообщество для ответственного применения искусственного интеллекта в образовании Казахстана.': 'Қазақстанның білім беру саласында жасанды интеллектіні жауапкершілікпен қолдануға арналған құралдар, әдістемелік материалдар, оқыту және кәсіби қауымдастық.',
@@ -37,6 +38,7 @@ const ruToKk = {
   'Статистика': 'Статистика',
   'Масштаб проекта и динамика развития': 'Жобаның ауқымы мен даму динамикасы',
   'Чемпионы и тренеры': 'Чемпиондар мен тренерлер',
+  'Чемпионы Codex': 'Codex чемпиондары',
   'Нормативные документы': 'Нормативтік құжаттар',
   'Эксперты, лидеры и наставники': 'Сарапшылар, көшбасшылар және тәлімгерлер',
   'Инсайты учителей': 'Мұғалімдер тәжірибесі',
@@ -240,6 +242,7 @@ const ruToKk = {
 const attributeTranslations = {
   'Bilim AI — главная': 'Bilim AI — басты бет',
   'Основная навигация': 'Негізгі навигация',
+  'Разделы конкурса': 'Байқау бөлімдері',
   'Карта Казахстана с областями в фирменных цветах Bilim AI': 'Bilim AI фирмалық түстеріндегі өңірлер белгіленген Қазақстан картасы',
   'Каналы поддержки': 'Қолдау арналары',
   'Написать в поддержку Bilim AI через WhatsApp': 'WhatsApp арқылы Bilim AI қолдау қызметіне жазу',
@@ -299,24 +302,18 @@ function applyLanguage(language) {
     document.title = isKazakh ? 'Плагиндер — Bilim AI' : 'Плагины — Bilim AI';
   } else if (document.body.classList.contains('webinars-page')) {
     document.title = isKazakh ? 'Вебинарлар — Bilim AI' : 'Вебинары — Bilim AI';
+  } else if (document.body.classList.contains('challenge-page')) {
+    document.title = isKazakh ? 'Codex чемпиондары — Bilim AI' : 'Чемпионы Codex — Bilim AI';
   } else {
     document.title = 'Bilim AI — ChatGPT EDU Kazakhstan';
   }
 
-  if (languageButton) {
-    languageButton.textContent = isKazakh ? 'Рус' : 'Қаз';
-    languageButton.setAttribute('aria-label', isKazakh ? 'Сайтты орыс тіліне ауыстыру' : 'Переключить сайт на казахский язык');
-  }
-
-  localStorage.setItem('bilim-ai-language', isKazakh ? 'kk' : 'ru');
+  try { localStorage.setItem('bilim-ai-language', isKazakh ? 'kk' : 'ru'); } catch { /* Keep this page usable without storage. */ }
 }
 
-const savedLanguage = localStorage.getItem('bilim-ai-language') === 'kk' ? 'kk' : 'ru';
+let savedLanguage = 'ru';
+try { if (localStorage.getItem('bilim-ai-language') === 'kk') savedLanguage = 'kk'; } catch { /* Use the default. */ }
 applyLanguage(savedLanguage);
-
-languageButton?.addEventListener('click', () => {
-  applyLanguage(document.documentElement.lang === 'kk' ? 'ru' : 'kk');
-});
 
 const regionalLicenseData = {
   'Акмолинская область': { kindergarten: { activated: 163, using: 122 }, school: { activated: 4381, using: 3900 } },
@@ -501,5 +498,7 @@ function updateMapLanguage() {
 }
 
 updateMapLanguage();
-languageButton?.addEventListener('click', updateMapLanguage);
-
+createLanguageMenu(languageButton, language => {
+  applyLanguage(language);
+  updateMapLanguage();
+});
