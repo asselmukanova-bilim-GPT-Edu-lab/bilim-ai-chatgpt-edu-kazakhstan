@@ -54,6 +54,17 @@
       height: 100%;
       object-fit: contain;
     }
+    .presentation-stage > .presentation-embedded-slide {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      max-width: none;
+      border: 0;
+      background: #fff;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(var(--preview-scale, 0));
+    }
+    .presentation-stage > .presentation-media-pending { visibility: hidden; }
     .presentation-stage .presentation-image-status {
       position: absolute;
       inset: 0;
@@ -137,6 +148,6 @@
     </section>
   </main>
   <script src="script.js?v=20261119-3"></script>
-  <script type="module" src="presentation-gallery.js?v=20261127-3"></script>
+  <script type="module" src="presentation-gallery.js?v=20261130-1"></script>
 </body>
 </html>
