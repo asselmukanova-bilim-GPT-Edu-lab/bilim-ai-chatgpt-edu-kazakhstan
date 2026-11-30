@@ -1,6 +1,5 @@
 const seminarSite = 'https://asselmukanova-bilim-gpt-edu-lab.github.io';
-const stemSite = `${seminarSite}/chatgpt-edu-seminar/stem-steam`;
-const stemPreview = 'presentations/interactive-materials/materials/stem-seminar';
+const stemDirectory = 'presentations/interactive-materials/materials/stem-seminar';
 const slidesPerFile = 8;
 
 export const presentations = [
@@ -31,21 +30,13 @@ export const presentations = [
     count: 19
   },
   {
-    id: 'stem-ru',
+    id: 'stem',
     title: { ru: 'STEM/STEAM с ChatGPT Edu', kk: 'ChatGPT Edu көмегімен STEM/STEAM' },
-    source: `${stemSite}/stem-chatgpt-edu.html#slide-1`,
-    preview: `${stemPreview}/stem-chatgpt-edu.html`,
-    originalLanguage: 'ru',
-    showLanguage: true,
-    count: 26
-  },
-  {
-    id: 'stem-kk',
-    title: { ru: 'STEM/STEAM с ChatGPT Edu', kk: 'ChatGPT Edu көмегімен STEM/STEAM' },
-    source: `${stemSite}/stem-chatgpt-edu-kk.html#slide-1`,
-    preview: `${stemPreview}/stem-chatgpt-edu-kk.html`,
-    originalLanguage: 'kk',
-    showLanguage: true,
+    source: {
+      ru: `${stemDirectory}/stem-chatgpt-edu.html`,
+      kk: `${stemDirectory}/stem-chatgpt-edu-kk.html`
+    },
+    embedded: true,
     count: 26
   },
   {
@@ -97,7 +88,7 @@ function create(tag, className, text) {
   return element;
 }
 
-function embeddedPreview(deck, stage) {
+function embeddedPreview(source, stage) {
   const frame = create('iframe', 'presentation-embedded-slide');
   const width = 1280;
   const minimumHeight = 720;
@@ -112,7 +103,7 @@ function embeddedPreview(deck, stage) {
   const loaded = new Promise(resolve => {
     frame.addEventListener('load', () => {
       const previewDocument = frame.contentDocument;
-      const slides = [...previewDocument.querySelectorAll('main > .slide')];
+      const slides = previewDocument ? [...previewDocument.querySelectorAll('main > .slide')] : [];
       if (!slides.length) { resolve([]); return; }
       const style = previewDocument.createElement('style');
       style.textContent = `
@@ -125,7 +116,7 @@ function embeddedPreview(deck, stage) {
       resolve(slides);
     }, { once: true });
   });
-  frame.src = deck.preview;
+  frame.src = source;
 
   function fit() {
     if (!visibleSlide) return;
@@ -160,16 +151,18 @@ function buildCard(deck, deckIndex) {
   const card = create('article', 'presentation-card video-card');
   card.id = `presentation-${deck.id}`;
   const stage = create('div', 'presentation-stage');
-  const embedded = deck.preview ? embeddedPreview(deck, stage) : null;
-  const media = embedded?.element || create('img');
-  if (!embedded) {
+  const previews = new Map();
+  let media;
+  if (!deck.embedded) {
+    media = create('img');
     media.loading = 'lazy';
     media.decoding = 'async';
     media.draggable = false;
+    stage.append(media);
   }
   const status = create('div', 'presentation-image-status');
   status.setAttribute('role', 'status');
-  stage.append(media, status);
+  stage.append(status);
 
   const controls = create('div', 'presentation-controls');
   const previous = create('button', null, '←');
@@ -196,11 +189,9 @@ function buildCard(deck, deckIndex) {
     const lang = language();
     const labels = copy[lang];
     const slideLabel = labels.slide + ' ' + (index + 1) + ' ' + labels.of + ' ' + deck.count;
-    const languageNames = { ru: { ru: 'на русском', kk: 'на казахском' }, kk: { ru: 'орыс тілінде', kk: 'қазақ тілінде' } };
-    const mark = deck.showLanguage ? ` · ${languageNames[lang][deck.originalLanguage]}` : '';
-    heading.textContent = localText(deck.title, lang) + mark;
+    heading.textContent = localText(deck.title, lang);
     stage.setAttribute('aria-label', heading.textContent + '. ' + slideLabel);
-    if (embedded) media.title = heading.textContent + '. ' + slideLabel;
+    if (deck.embedded) media.title = heading.textContent + '. ' + slideLabel;
     else media.alt = shownSlide?.alt || heading.textContent + '. ' + slideLabel;
     media.lang = deck.originalLanguage || lang;
     previous.setAttribute('aria-label', labels.previous);
@@ -210,9 +201,11 @@ function buildCard(deck, deckIndex) {
     status.hidden = stageState === 'ready';
     media.classList.toggle('presentation-media-pending', stageState !== 'ready');
     open.textContent = labels.open;
-    const destination = new URL(deck.source, document.baseURI);
+    const source = typeof deck.source === 'string' ? deck.source : localText(deck.source, lang);
+    const destination = new URL(source, document.baseURI);
     if (deck.languageQuery) destination.searchParams.set('lang', lang);
-    if (shownSlide?.hash) destination.hash = shownSlide.hash;
+    if (deck.embedded) destination.hash = `slide-${index + 1}`;
+    else if (shownSlide?.hash) destination.hash = shownSlide.hash;
     open.href = destination.href;
   }
 
@@ -220,6 +213,18 @@ function buildCard(deck, deckIndex) {
     index = newIndex;
     loadedLanguage = deck.originalLanguage || language();
     const request = ++activeRequest;
+    let embedded;
+    if (deck.embedded) {
+      embedded = previews.get(loadedLanguage);
+      if (!embedded) {
+        embedded = embeddedPreview(localText(deck.source, loadedLanguage), stage);
+        previews.set(loadedLanguage, embedded);
+        stage.prepend(embedded.element);
+      }
+      if (media) media.hidden = true;
+      media = embedded.element;
+      media.hidden = false;
+    }
     shownSlide = null;
     stageState = 'loading';
     updateLabels();
