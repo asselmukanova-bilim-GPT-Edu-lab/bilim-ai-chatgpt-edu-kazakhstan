@@ -121,10 +121,8 @@ const copy = {
     webinarTracks:['Вторничный практикум', 'Школы «Келешек Мектеп»', 'Школы «Дарын»'],
     webinarArchive:'Открыть общий каталог записей',
     navigation:'Основная навигация', project:'Проект BilimAI Mektep',
-    projectRegistration:'Регистрация на платформе ChatGPT Edu', projectStatistics:'Статистика Power BI',
+    projectRegistration:'Регистрация на платформе ChatGPT Edu',
     registrationSteps:['Уточните в школе, кто отвечает за оформление договора на подключение.', 'Откройте инструкцию и пройдите шаги по активации лицензии и получению аккаунта ChatGPT Edu.'],
-    statisticsSteps:['Откройте отчёт и выберите нужную страницу, например «Школы и детские сады».', 'Выберите регион и тип организации, если для страницы доступны такие фильтры.', 'Проверьте дату отчёта и сравните показатели активации и использования.'],
-    openPowerBI:'Открыть отчёт в Power BI',
     close:'Закрыть',
     prompt:'Готовый промпт', copy:'Скопировать промпт', copied:'Промпт скопирован.', failedCopy:'Выделите текст промпта и скопируйте его вручную.',
     school:'класс',
@@ -236,10 +234,8 @@ const copy = {
     webinarTracks:['Сейсенбілік практикум', '«Келешек Мектеп» мектептері', '«Дарын» мектептері'],
     webinarArchive:'Жазбалардың жалпы каталогын ашу',
     navigation:'Негізгі мәзір', project:'BilimAI Mektep жобасы',
-    projectRegistration:'ChatGPT Edu платформасына тіркелу', projectStatistics:'Power BI статистикасы',
+    projectRegistration:'ChatGPT Edu платформасына тіркелу',
     registrationSteps:['Қосылу шартын рәсімдеуге мектепте кім жауапты екенін анықтаңыз.', 'Нұсқаулықты ашып, лицензияны белсендіру және ChatGPT Edu аккаунтын алу қадамдарын орындаңыз.'],
-    statisticsSteps:['Есепті ашып, қажетті бетті таңдаңыз. Мысалы, «Мектептер мен балабақшалар».', 'Егер бетте сүзгілер болса, өңір мен ұйым түрін таңдаңыз.', 'Есептің күнін тексеріп, лицензияларды белсендіру және пайдалану көрсеткіштерін салыстырыңыз.'],
-    openPowerBI:'Power BI есебін ашу',
     close:'Жабу',
     prompt:'Дайын промпт', copy:'Промптты көшіру', copied:'Промпт көшірілді.', failedCopy:'Промпт мәтінін белгілеп, қолмен көшіріңіз.',
     school:'сынып',
@@ -280,7 +276,6 @@ const heroCarousel = createFocusCarousel(document.querySelector('.focus-carousel
 });
 const webinarArchiveUrl = 'webinars.html';
 const promptConstructorUrl = 'https://asselmukanova-bilim-gpt-edu-lab.github.io/manual-on-prompts/#/create/builder';
-const powerBIReport = 'https://app.powerbi.com/view?r=eyJrIjoiYWIxNGIwMmMtNmQxMS00MWIwLTllMGYtNzQ3NzI0MWY1Mzk3IiwidCI6IjQ0YWY2MTM1LTFmMTYtNGU3ZS04MzViLTAwYWY1MTdkZTNmNyIsImMiOjl9&pageName=b29b129cdeed528605f2';
 
 function paint() {
   t = copy[lang];
@@ -550,9 +545,6 @@ function openProjectGuide(title, steps, link, label) {
 }
 byId('project-registration').addEventListener('click', () => {
   openProjectGuide(t.projectRegistration, t.registrationSteps, assetUrl('activation-' + lang + '.pdf'), `${t.activationGuide} (PDF)`);
-});
-byId('project-statistics').addEventListener('click', () => {
-  openProjectGuide(t.projectStatistics, t.statisticsSteps, powerBIReport, t.openPowerBI);
 });
 byId('access').addEventListener('click', () => {
   show(t.startTitle, `<div class="start-options">
