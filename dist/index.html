@@ -7,11 +7,11 @@
   <title>BilimAI Mektep</title>
   <link rel="icon" type="image/png" href="assets/bilim-ai-logo-symbol.png">
   <link rel="stylesheet" href="mektep-theme.css?v=region-background-1">
-  <link rel="stylesheet" href="mektep-home.css?v=footer-site-guide-1">
+  <link rel="stylesheet" href="mektep-home.css?v=footer-site-tree-1">
   <link rel="stylesheet" href="focus-carousel.css">
   <script src="language-menu.js" defer></script>
   <script src="focus-carousel.js" defer></script>
-  <script src="mektep-home.js?v=footer-site-guide-1" defer></script>
+  <script src="mektep-home.js?v=footer-site-tree-1" defer></script>
 </head>
 <body id="top">
   <header class="site-header">
@@ -33,7 +33,7 @@
           <ul class="nav-dropdown">
             <li><button type="button" data-support="webinars" data-t="webinars">Записи вебинаров</button></li>
             <li><a href="administrative-support.html#presentations-title" data-teacher-material data-t="presentations">Презентационные материалы вебинаров, семинаров-практикумов</a></li>
-            <li><button type="button" data-support="promptConstructor" data-t="prompts">Промпты</button></li>
+            <li><button type="button" id="support-prompts" data-support="promptConstructor" data-t="prompts">Промпты</button></li>
             <li><a href="presentations/interactive-materials/materials/extra/prompt-bricks.html" id="prompt-bricks-link" data-teacher-material data-t="promptBricks">Конструктор промпта</a></li>
             <li><a href="social.html" data-t="practice">Обмен опытом</a></li>
             <li><a href="codex-challenge.html" data-t="championship">Чемпионы Codex</a></li>
@@ -182,6 +182,65 @@
       </section>
     </div>
   </footer>
+
+  <template id="site-guide-template">
+    <div class="site-guide-tree">
+      <a class="site-guide-root" href="#home">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10H3z M9 20v-6h6v6"/></svg>
+        <span data-t="guideHome">Главная страница</span>
+      </a>
+      <ul class="site-guide-branches">
+        <li class="site-guide-branch">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18 M9 9v11"/></svg><span data-t="guideOnHome">На главной</span></h3>
+          <ul class="site-guide-points">
+            <li><button type="button" data-guide-action="access" data-t="access">Как начать работу</button></li>
+            <li><a href="#region-map" data-t="guideMap">Карта регионов</a></li>
+            <li class="site-guide-account" hidden><button type="button" data-guide-action="account" data-t="guideAccount">Вход и профиль</button></li>
+          </ul>
+        </li>
+        <li class="site-guide-branch">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5 M12 7.5v.1"/></svg><span data-t="about">О проекте</span></h3>
+          <ul class="site-guide-points">
+            <li><a href="about.html" data-t="project">Проект BilimAI Mektep</a></li>
+            <li><a href="team.html" data-t="team">AI-методисты</a></li>
+            <li><button type="button" data-guide-action="project-registration" data-t="guideRegistration">Регистрация в ChatGPT Edu</button></li>
+            <li><a href="statistics.html" data-t="statistics">Статистика</a></li>
+          </ul>
+        </li>
+        <li class="site-guide-branch">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6c-2-2-5-3-9-2v15c4-1 7 0 9 2 2-2 5-3 9-2V4c-4-1-7 0-9 2v15"/></svg><span data-t="support">Методическая поддержка</span></h3>
+          <ul class="site-guide-points">
+            <li><a href="webinars.html" data-teacher-material data-t="webinars">Записи вебинаров</a></li>
+            <li><a href="administrative-support.html#presentations-title" data-teacher-material data-t="guidePresentations">Материалы вебинаров и практикумов</a></li>
+            <li><button type="button" data-guide-action="support-prompts" data-t="prompts">Промпты</button></li>
+            <li><a href="presentations/interactive-materials/materials/extra/prompt-bricks.html" data-guide-source="prompt-bricks-link" data-teacher-material data-t="promptBricks">Конструктор промпта</a></li>
+            <li><a href="social.html" data-t="practice">Обмен опытом</a></li>
+            <li><a href="codex-challenge.html" data-t="championship">Чемпионы Codex</a></li>
+            <li><a href="materials.html" data-t="regulations">Нормативные документы</a></li>
+            <li><a href="https://adilet.zan.kz/rus/docs/V2200029767" data-guide-source="curriculum-link" target="_blank" rel="noopener" data-t="curricula">Типовые учебные программы</a></li>
+          </ul>
+        </li>
+        <li class="site-guide-branch">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-t="products">ИИ-продукты</span></h3>
+          <ul class="site-guide-points">
+            <li><button type="button" data-guide-action="ustaz-guide">Ustaz</button></li>
+            <li><button type="button" data-guide-action="tarbie-guide">Tarbie</button></li>
+            <li><button type="button" data-guide-action="gylym-guide">Gylym</button></li>
+            <li><a href="plugins.html" data-t="pluginsPage">Все плагины</a></li>
+          </ul>
+        </li>
+        <li class="site-guide-branch">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 15a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z M8 8h8 M8 12h6"/></svg><span data-t="contacts">Контакты</span></h3>
+          <ul class="site-guide-points">
+            <li><a href="https://wa.me/77003449505" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://t.me/BilimClassHelpBot" target="_blank" rel="noopener" data-t="guideTelegram">Telegram-бот</a></li>
+            <li><a href="social.html" data-t="social">Социальные сети</a></li>
+            <li><a href="tel:+77003449505" data-t="call">Позвонить</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </template>
 
   <dialog id="dialog" aria-labelledby="dialog-title">
     <button type="button" class="close" id="close-dialog" aria-label="Закрыть">×</button>
