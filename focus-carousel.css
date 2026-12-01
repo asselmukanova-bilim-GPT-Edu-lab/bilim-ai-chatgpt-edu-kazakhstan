@@ -48,6 +48,12 @@
   transition: transform var(--focus-time) var(--focus-ease), filter var(--focus-time) var(--focus-ease);
   pointer-events: none;
 }
+.focus-slide img.focus-document {
+  width: auto;
+  max-width: 100%;
+  height: calc(100% - .5rem);
+  margin-inline: auto;
+}
 .focus-slide.active img { filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.12)); }
 .focus-slide.is-wrapping, .focus-slide.is-wrapping img { transition: none; }
 .focus-viewport.is-dragging { cursor: grabbing; }
