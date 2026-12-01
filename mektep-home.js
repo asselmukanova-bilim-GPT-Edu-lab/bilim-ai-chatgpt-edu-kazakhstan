@@ -122,7 +122,6 @@ const copy = {
     webinarArchive:'Открыть общий каталог записей',
     navigation:'Основная навигация', project:'Проект BilimAI Mektep',
     projectRegistration:'Регистрация на платформе ChatGPT Edu',
-    registrationSteps:['Уточните в школе, кто отвечает за оформление договора на подключение.', 'Откройте инструкцию и пройдите шаги по активации лицензии и получению аккаунта ChatGPT Edu.'],
     close:'Закрыть',
     prompt:'Готовый промпт', copy:'Скопировать промпт', copied:'Промпт скопирован.', failedCopy:'Выделите текст промпта и скопируйте его вручную.',
     school:'класс',
@@ -235,7 +234,6 @@ const copy = {
     webinarArchive:'Жазбалардың жалпы каталогын ашу',
     navigation:'Негізгі мәзір', project:'BilimAI Mektep жобасы',
     projectRegistration:'ChatGPT Edu платформасына тіркелу',
-    registrationSteps:['Қосылу шартын рәсімдеуге мектепте кім жауапты екенін анықтаңыз.', 'Нұсқаулықты ашып, лицензияны белсендіру және ChatGPT Edu аккаунтын алу қадамдарын орындаңыз.'],
     close:'Жабу',
     prompt:'Дайын промпт', copy:'Промптты көшіру', copied:'Промпт көшірілді.', failedCopy:'Промпт мәтінін белгілеп, қолмен көшіріңіз.',
     school:'сынып',
@@ -541,14 +539,10 @@ function openSupportSection(key) {
       <a class="button primary" href="${webinarArchiveUrl}" data-teacher-material>${t.webinarArchive}</a>`);
   }
 }
-function openProjectGuide(title, steps, link, label) {
+byId('project-registration').addEventListener('click', () => {
   closeNavigationMenu(projectMenu);
   setMobileMenu(false);
-  show(title, `<ol class="guide-steps">${steps.map(step => `<li>${step}</li>`).join('')}</ol>
-    <a class="button primary" href="${link}" target="_blank" rel="noopener">${label}</a>`);
-}
-byId('project-registration').addEventListener('click', () => {
-  openProjectGuide(t.projectRegistration, t.registrationSteps, assetUrl('activation-' + lang + '.pdf'), `${t.activationGuide} (PDF)`);
+  show(t.projectRegistration, `<a class="button primary" href="${assetUrl('activation-' + lang + '.pdf')}" target="_blank" rel="noopener">${t.activationGuide} (PDF)</a>`);
 });
 byId('access').addEventListener('click', () => {
   show(t.startTitle, `<div class="start-options">
