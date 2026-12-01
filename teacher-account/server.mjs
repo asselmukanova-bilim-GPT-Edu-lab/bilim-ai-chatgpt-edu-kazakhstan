@@ -35,7 +35,11 @@ const publicTypes = new Map([
   ['.txt', 'text/plain; charset=utf-8'], ['.pdf', 'application/pdf'],
   ['.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document']
 ]);
-const teacherPages = new Set(['/webinars.html', '/administrative-support.html']);
+const teacherPages = new Set([
+  '/webinars.html',
+  '/administrative-support.html',
+  '/presentations/interactive-materials/materials/extra/prompt-bricks.html'
+]);
 const teacherScripts = new Set(['/webinars.js', '/presentation-gallery.js', '/prompt-constructor.js']);
 
 function siteFilePath(path) {

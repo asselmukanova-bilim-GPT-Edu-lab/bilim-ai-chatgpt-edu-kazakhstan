@@ -116,7 +116,7 @@ const copy = {
     },
     aboutDescription:'Ресурсы по работе с ИИ для школ Казахстана.', team:'AI-методисты', statistics:'Статистика', support:'Методическая поддержка',
     webinars:'Записи вебинаров', seminars:'Семинар-практикум', presentations:'Подборка презентаций',
-    prompts:'Промпты', practice:'Обмен опытом', championship:'Чемпионы Codex',
+    prompts:'Промпты', promptBricks:'Конструктор промпта', practice:'Обмен опытом', championship:'Чемпионы Codex',
     regulations:'Нормативные документы', curricula:'Типовые учебные программы',
     webinarTracks:['Вторничный практикум', 'Школы «Келешек Мектеп»', 'Школы «Дарын»'],
     webinarArchive:'Открыть общий каталог записей',
@@ -229,7 +229,7 @@ const copy = {
     },
     aboutDescription:'Қазақстан мектептерінде ЖИ қолдануға арналған ресурстар.', team:'AI-әдіскерлер', statistics:'Статистика', support:'Әдістемелік қолдау',
     webinars:'Вебинар жазбалары', seminars:'Семинар-практикум', presentations:'Презентациялар жинағы',
-    prompts:'Промпттар', practice:'Тәжірибемен бөлісу', championship:'Codex чемпиондары',
+    prompts:'Промпттар', promptBricks:'Промпт конструкторы', practice:'Тәжірибемен бөлісу', championship:'Codex чемпиондары',
     regulations:'Нормативтік құжаттар', curricula:'Үлгілік оқу бағдарламалары',
     webinarTracks:['Сейсенбілік практикум', '«Келешек Мектеп» мектептері', '«Дарын» мектептері'],
     webinarArchive:'Жазбалардың жалпы каталогын ашу',
@@ -283,6 +283,10 @@ function paint() {
   document.title = `${t.title} — BilimAI Mektep`;
   navigation.setAttribute('aria-label', t.navigation);
   byId('curriculum-link').href = `https://adilet.zan.kz/${lang === 'kk' ? 'kaz' : 'rus'}/docs/V2200029767`;
+  const promptBricksLink = byId('prompt-bricks-link');
+  const promptBricksUrl = new URL(promptBricksLink.href);
+  promptBricksUrl.searchParams.set('lang', lang);
+  promptBricksLink.href = promptBricksUrl.href;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
   heroCarousel.setCopy(t.heroControls, t.heroScenes);
   t.heroScenes.forEach(({intro}, index) => {

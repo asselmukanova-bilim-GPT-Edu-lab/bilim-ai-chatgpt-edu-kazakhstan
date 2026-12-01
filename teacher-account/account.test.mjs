@@ -47,7 +47,11 @@ test('teacher signs in with email, saves a profile and retrieves it on a later s
   for (const path of ['/about.html', '/materials.html', '/plugins.html']) {
     assert.equal((await site(path)).status, 200, path);
   }
-  const teacherPages = ['/webinars.html', '/administrative-support.html'];
+  const teacherPages = [
+    '/webinars.html',
+    '/administrative-support.html',
+    '/presentations/interactive-materials/materials/extra/prompt-bricks.html?lang=kk'
+  ];
   for (const path of teacherPages) {
     const result = await site(path);
     assert.equal(result.status, 302, path);
