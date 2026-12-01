@@ -77,6 +77,19 @@ button { cursor: pointer; }
   line-height: 1.4;
 }
 .nav-dropdown a:hover, .nav-dropdown button:hover { background: var(--mektep-pale); }
+.contact-option { gap: .6rem; }
+.contact-icon {
+  display: grid;
+  flex: 0 0 1.75rem;
+  block-size: 1.75rem;
+  place-items: center;
+  border-radius: .45rem;
+}
+.contact-icon svg { inline-size: 1.125rem; block-size: 1.125rem; }
+.contact-icon-whatsapp { color: #128250; background: #e3f7ec; }
+.contact-icon-telegram { color: #1278a9; background: #e3f3fc; }
+.contact-icon-phone { color: var(--mektep-accent-hover); background: #ebe2fc; }
+.contact-number { white-space: nowrap; }
 .link-button { color: var(--mektep-accent-hover); font-size: .9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: .22em; text-align: start; }
 
 .button {
