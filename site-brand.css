@@ -62,7 +62,13 @@ main :is(.section-head, .challenge-section, .stats-section, .presentation-direct
   box-shadow: var(--mektep-shadow);
 }
 :is(.npa-note, .challenge-tinted, .upcoming-notice) { background: var(--mektep-pale); }
-.npa-number, .social-card .social-icon { color: var(--mektep-accent-hover); background: var(--mektep-pale); }
+.npa-number { color: var(--mektep-accent-hover); background: var(--mektep-pale); }
+.social-card .social-icon { background: var(--social-icon-background, var(--mektep-pale)); }
+.social-icon svg { inline-size: 54%; block-size: 54%; }
+.social-card.instagram { --social-icon-background: #faf0fa; }
+.social-card.youtube { --social-icon-background: #fff0f1; }
+.social-card.whatsapp { --social-icon-background: #e8f8ef; }
+.social-card.telegram { --social-icon-background: #e9f5fc; }
 .npa-category { font-size: .8125rem; color: var(--mektep-accent-hover); }
 .npa-hero-inner, .social-hero-inner { min-height: 0; padding-block: clamp(2rem, 5vw, 3.75rem); }
 .npa-hero-logo, .social-hero-logo { width: auto; height: clamp(3.625rem, 11vw, 8.75rem); opacity: 1; }
