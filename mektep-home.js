@@ -16,6 +16,8 @@ function assetUrl(name, fragment = '') {
 const copy = {
   ru: {
     pluginsPage:'Все плагины', social:'Социальные сети', menu:'Меню', siteGuide:'Гид по сайту',
+    guideHome:'Главная страница', guideOnHome:'На главной', guideMap:'Карта регионов', guideAccount:'Вход и профиль',
+    guideRegistration:'Регистрация в ChatGPT Edu', guidePresentations:'Материалы вебинаров и практикумов', guideTelegram:'Telegram-бот',
     products:'ИИ-продукты', about:'О проекте', login:'Войти', accountProfile:'Профиль учителя',
     contacts:'Контакты', whatsapp:'Написать в WhatsApp', telegram:'Открыть Telegram-бот', call:'Позвонить',
     title:'ChatGPT Edu для школ Казахстана',
@@ -128,6 +130,8 @@ const copy = {
   },
   kk: {
     pluginsPage:'Барлық плагиндер', social:'Әлеуметтік желілер', menu:'Мәзір', siteGuide:'Сайт нұсқаулығы',
+    guideHome:'Басты бет', guideOnHome:'Басты бетте', guideMap:'Өңірлер картасы', guideAccount:'Кіру және профиль',
+    guideRegistration:'ChatGPT Edu-ға тіркелу', guidePresentations:'Вебинарлар мен практикум материалдары', guideTelegram:'Telegram боты',
     products:'ЖИ өнімдері', about:'Жоба туралы', login:'Кіру', accountProfile:'Мұғалім профилі',
     contacts:'Байланыс құралдары', whatsapp:'WhatsApp арқылы жазу', telegram:'Telegram-ботты ашу', call:'Қоңырау шалу',
     title:'Қазақстан мектептеріне арналған ChatGPT Edu',
@@ -374,7 +378,7 @@ if (accountsEnabled) {
 function show(title, markup) {
   content.innerHTML = `<h2 class="dialog-title" id="dialog-title">${title}</h2>${markup}`;
   if (!dialog.open) dialog.showModal();
-  if (content.querySelector('.product-guide-layout')) {
+  if (content.querySelector('.product-guide-layout, .site-guide-tree')) {
     const heading = content.firstElementChild;
     heading.tabIndex = -1;
     heading.focus({preventScroll: true});
@@ -545,15 +549,20 @@ byId('project-registration').addEventListener('click', () => {
   show(t.projectRegistration, `<a class="button primary" href="${assetUrl('activation-' + lang + '.pdf')}" target="_blank" rel="noopener">${t.activationGuide} (PDF)</a>`);
 });
 byId('site-guide').addEventListener('click', () => {
-  show(t.siteGuide, `<ul class="site-guide-links">
-    <li><a class="button outline" href="about.html">${t.about}</a></li>
-    <li><a class="button outline" href="#products">${t.products}</a></li>
-    <li><a class="button outline" href="statistics.html">${t.statistics}</a></li>
-    <li><a class="button outline" href="${webinarArchiveUrl}" data-teacher-material>${t.webinars}</a></li>
-    <li><a class="button outline" href="administrative-support.html#presentations-title" data-teacher-material>${t.presentations}</a></li>
-    <li><a class="button outline" href="${byId('prompt-bricks-link').href}" data-teacher-material>${t.promptBricks}</a></li>
-  </ul>`);
-  content.querySelector('.site-guide-links').addEventListener('click', event => {
+  show(t.siteGuide, byId('site-guide-template').innerHTML);
+  const tree = content.querySelector('.site-guide-tree');
+  tree.querySelector('.site-guide-account').hidden = !accountsEnabled;
+  tree.querySelectorAll('[data-t]').forEach(node => { node.textContent = t[node.dataset.t]; });
+  tree.querySelectorAll('[data-guide-source]').forEach(link => {
+    link.href = byId(link.dataset.guideSource).href;
+  });
+  tree.addEventListener('click', event => {
+    const action = event.target.closest('[data-guide-action]');
+    if (action) {
+      dialog.close();
+      byId(action.dataset.guideAction).click();
+      return;
+    }
     if (event.target.closest('a')) dialog.close();
   });
 });
