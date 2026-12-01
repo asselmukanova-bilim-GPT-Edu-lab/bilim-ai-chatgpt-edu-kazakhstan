@@ -15,7 +15,7 @@ function assetUrl(name, fragment = '') {
 
 const copy = {
   ru: {
-    pluginsPage:'Все плагины', social:'Социальные сети', menu:'Меню',
+    pluginsPage:'Все плагины', social:'Социальные сети', menu:'Меню', siteGuide:'Гид по сайту',
     products:'ИИ-продукты', about:'О проекте', login:'Войти', accountProfile:'Профиль учителя',
     contacts:'Контакты', whatsapp:'Написать в WhatsApp', telegram:'Открыть Telegram-бот', call:'Позвонить',
     title:'ChatGPT Edu для школ Казахстана',
@@ -127,7 +127,7 @@ const copy = {
     school:'класс',
   },
   kk: {
-    pluginsPage:'Барлық плагиндер', social:'Әлеуметтік желілер', menu:'Мәзір',
+    pluginsPage:'Барлық плагиндер', social:'Әлеуметтік желілер', menu:'Мәзір', siteGuide:'Сайт нұсқаулығы',
     products:'ЖИ өнімдері', about:'Жоба туралы', login:'Кіру', accountProfile:'Мұғалім профилі',
     contacts:'Байланыс құралдары', whatsapp:'WhatsApp арқылы жазу', telegram:'Telegram-ботты ашу', call:'Қоңырау шалу',
     title:'Қазақстан мектептеріне арналған ChatGPT Edu',
@@ -544,6 +544,19 @@ byId('project-registration').addEventListener('click', () => {
   setMobileMenu(false);
   show(t.projectRegistration, `<a class="button primary" href="${assetUrl('activation-' + lang + '.pdf')}" target="_blank" rel="noopener">${t.activationGuide} (PDF)</a>`);
 });
+byId('site-guide').addEventListener('click', () => {
+  show(t.siteGuide, `<ul class="site-guide-links">
+    <li><a class="button outline" href="about.html">${t.about}</a></li>
+    <li><a class="button outline" href="#products">${t.products}</a></li>
+    <li><a class="button outline" href="statistics.html">${t.statistics}</a></li>
+    <li><a class="button outline" href="${webinarArchiveUrl}" data-teacher-material>${t.webinars}</a></li>
+    <li><a class="button outline" href="administrative-support.html#presentations-title" data-teacher-material>${t.presentations}</a></li>
+    <li><a class="button outline" href="${byId('prompt-bricks-link').href}" data-teacher-material>${t.promptBricks}</a></li>
+  </ul>`);
+  content.querySelector('.site-guide-links').addEventListener('click', event => {
+    if (event.target.closest('a')) dialog.close();
+  });
+});
 byId('access').addEventListener('click', () => {
   show(t.startTitle, `<div class="start-options">
       <section class="start-option"><h3>${t.activation}</h3><a class="button primary" href="${assetUrl('activation-' + lang + '.pdf')}" target="_blank" rel="noopener">${t.activationGuide}<span class="file-type">PDF</span></a></section>
@@ -582,7 +595,8 @@ if (accountsEnabled) {
   if (material) {
     const target = URL.parse(material, home);
     const materialLinks = [...document.querySelectorAll('a[data-teacher-material]')];
-    if (target?.origin === home.origin && materialLinks.some(link => new URL(link.href).pathname === target.pathname)) {
+    if (target?.origin === home.origin && (target.pathname === new URL(webinarArchiveUrl, home).pathname ||
+        materialLinks.some(link => new URL(link.href).pathname === target.pathname))) {
       target.hash = home.hash;
       home.searchParams.delete('material');
       home.hash = '';
