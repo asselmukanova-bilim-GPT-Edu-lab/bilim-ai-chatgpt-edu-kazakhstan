@@ -209,8 +209,25 @@ footer { color: var(--mektep-paper); background: var(--mektep-ink); border-top: 
 .footer-links h2 { margin-bottom: .4rem; font-size: 1rem; line-height: 1.25; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 .footer-links h2 a { min-height: 0; }
-.footer-links a[href^="tel:"] { white-space: nowrap; font-size: .875rem; }
 .footer-links a:hover { color: var(--mektep-soft); text-decoration: underline; }
+.footer-contact-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .4rem; }
+.footer-contact-links .footer-contact-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  color: var(--footer-icon-color);
+  background: var(--footer-icon-background);
+}
+.footer-contact-icon svg { inline-size: 1.375rem; block-size: 1.375rem; }
+.footer-contact-icon.instagram { --footer-icon-color: #aa2dc4; --footer-icon-background: #faf0fa; }
+.footer-contact-icon.youtube { --footer-icon-color: #e62335; --footer-icon-background: #fff0f1; }
+.footer-contact-icon.whatsapp { --footer-icon-color: #128250; --footer-icon-background: #e3f7ec; }
+.footer-contact-icon.telegram { --footer-icon-color: #167cb4; --footer-icon-background: #e3f3fc; }
+.footer-contact-icon.phone { --footer-icon-color: var(--mektep-accent-hover); --footer-icon-background: #ebe2fc; }
+.footer-contact-links .footer-contact-icon:hover { background: white; }
 footer :focus-visible { outline-color: var(--mektep-soft); }
 
 dialog {
