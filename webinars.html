@@ -11,6 +11,10 @@
   <link rel="stylesheet" href="responsive.css?v=20261126">
   <link rel="stylesheet" href="site-brand.css">
   <link rel="stylesheet" href="site-back.css?v=1">
+  <style>
+    .upcoming-webinars-grid > .upcoming-notice { grid-column: -2 / -1; }
+    .webinars-library { padding-block-start: clamp(3.375rem, 4.65vw, 4rem); }
+  </style>
   <script src="site-back.js" defer></script>
 </head>
 <body class="webinars-page">
@@ -36,10 +40,6 @@
   <main>
     <section class="upcoming-webinars">
       <div class="container upcoming-webinars-grid">
-        <div>
-          <span class="eyebrow">Ближайшие вебинары</span>
-          <h2>Практикум каждый четверг</h2>
-        </div>
         <div class="upcoming-notice">
           <strong>Серия вебинаров для школ «Келешек Мектеп»</strong>
           <p>Каждый четверг BilimAI Mektep проводит практические вебинары для педагогов школ «Келешек Мектеп». На встречах разбираем подготовку учебных и оценочных материалов, задания по функциональной грамотности, STEM-AI-проекты и практическую работу в ChatGPT Edu. Время и ссылка для подключения публикуются перед каждым вебинаром.</p>
@@ -50,9 +50,6 @@
 
     <section class="webinars-library">
       <div class="container">
-        <div class="webinars-library-head">
-          <h2>Все видео Bilim AI</h2>
-        </div>
         <div id="video-grid" class="video-grid" aria-live="polite"></div>
       </div>
     </section>
