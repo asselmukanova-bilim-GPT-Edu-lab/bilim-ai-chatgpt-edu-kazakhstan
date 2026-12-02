@@ -120,8 +120,6 @@ const copy = {
     webinars:'Записи вебинаров', presentations:'Презентационные материалы вебинаров, семинаров-практикумов',
     prompts:'Промпты', promptBricks:'Конструктор промпта', practice:'Обмен опытом', championship:'Чемпионы Codex',
     regulations:'Нормативные документы', curricula:'Типовые учебные программы',
-    webinarTracks:['Вторничный практикум', 'Школы «Келешек Мектеп»', 'Школы «Дарын»'],
-    webinarArchive:'Открыть общий каталог записей',
     navigation:'Основная навигация', project:'Проект BilimAI Mektep',
     projectRegistration:'Регистрация на платформе ChatGPT Edu',
     close:'Закрыть',
@@ -234,8 +232,6 @@ const copy = {
     webinars:'Вебинар жазбалары', presentations:'Вебинарлар мен семинар-практикумдардың презентациялық материалдары',
     prompts:'Промпттар', promptBricks:'Промпт конструкторы', practice:'Тәжірибемен бөлісу', championship:'Codex чемпиондары',
     regulations:'Нормативтік құжаттар', curricula:'Үлгілік оқу бағдарламалары',
-    webinarTracks:['Сейсенбілік практикум', '«Келешек Мектеп» мектептері', '«Дарын» мектептері'],
-    webinarArchive:'Жазбалардың жалпы каталогын ашу',
     navigation:'Негізгі мәзір', project:'BilimAI Mektep жобасы',
     projectRegistration:'ChatGPT Edu платформасына тіркелу',
     close:'Жабу',
@@ -276,7 +272,6 @@ const heroDescriptions = [...document.querySelectorAll('.hero-description')];
 const heroCarousel = createFocusCarousel(document.querySelector('.focus-carousel'), active => {
   heroDescriptions.forEach((description, index) => description.classList.toggle('is-current', index === active));
 });
-const webinarArchiveUrl = 'webinars.html';
 const promptConstructorUrl = 'https://asselmukanova-bilim-gpt-edu-lab.github.io/manual-on-prompts/#/create/builder';
 
 function paint() {
@@ -527,22 +522,11 @@ for (const menu of navigationMenus) {
   });
 }
 supportMenu.addEventListener('click', event => {
-  const item = event.target.closest('[data-support]');
-  if (!item) return;
+  if (!event.target.closest('[data-support="promptConstructor"]')) return;
   closeNavigationMenu(supportMenu);
   setMobileMenu(false);
-  openSupportSection(item.dataset.support);
+  withTeacherAccount(() => location.assign(promptConstructorUrl));
 });
-function openSupportSection(key) {
-  if (key === 'promptConstructor') {
-    withTeacherAccount(() => location.assign(promptConstructorUrl));
-    return;
-  }
-  if (key === 'webinars') {
-    show(t.webinars, `<ul class="guide-steps">${t.webinarTracks.map(track => `<li>${track}</li>`).join('')}</ul>
-      <a class="button primary" href="${webinarArchiveUrl}" data-teacher-material>${t.webinarArchive}</a>`);
-  }
-}
 byId('project-registration').addEventListener('click', () => {
   closeNavigationMenu(projectMenu);
   setMobileMenu(false);
@@ -604,8 +588,7 @@ if (accountsEnabled) {
   if (material) {
     const target = URL.parse(material, home);
     const materialLinks = [...document.querySelectorAll('a[data-teacher-material]')];
-    if (target?.origin === home.origin && (target.pathname === new URL(webinarArchiveUrl, home).pathname ||
-        materialLinks.some(link => new URL(link.href).pathname === target.pathname))) {
+    if (target?.origin === home.origin && materialLinks.some(link => new URL(link.href).pathname === target.pathname)) {
       target.hash = home.hash;
       home.searchParams.delete('material');
       home.hash = '';
