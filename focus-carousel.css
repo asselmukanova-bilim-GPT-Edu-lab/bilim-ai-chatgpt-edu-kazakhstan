@@ -1,5 +1,5 @@
 .focus-carousel {
-  --focus-height: clamp(26rem, 32vw, 30rem);
+  --focus-height: clamp(30rem, 36vw, 33.5rem);
   --focus-active-scale: 1.12;
   --focus-viewport-height: calc(var(--focus-height) * var(--focus-active-scale) + 1.875rem);
   --focus-time: 1200ms;
@@ -93,7 +93,7 @@
 
 @media (max-width: 46.25rem) {
   .focus-carousel {
-    --focus-height: clamp(12.5rem, 64vw, 18rem);
+    --focus-height: clamp(17.25rem, 79vw, 21.5rem);
     --focus-viewport-height: calc(var(--focus-height) * var(--focus-active-scale) + 1.5rem);
   }
   .focus-slide { --focus-width: 68cqw; --focus-step: 44cqw; --focus-scale: .16; bottom: 1.15rem; }
