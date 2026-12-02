@@ -57,8 +57,8 @@ export const presentations = [
 ];
 
 const copy = {
-  ru: { section: 'Методическая поддержка', previous: 'Предыдущий слайд', next: 'Следующий слайд', slide: 'Слайд', of: 'из', open: 'Открыть для демонстрации', loading: 'Загружаем слайд…', missing: 'Слайд временно недоступен' },
-  kk: { section: 'Әдістемелік қолдау', previous: 'Алдыңғы слайд', next: 'Келесі слайд', slide: 'Слайд', of: '/', open: 'Көрсету үшін ашу', loading: 'Слайд жүктелуде…', missing: 'Слайд уақытша қолжетімсіз' }
+  ru: { section: 'Методическая поддержка', previous: 'Предыдущий слайд', next: 'Следующий слайд', slide: 'Слайд', of: 'из', open: 'Открыть презентацию', loading: 'Загружаем слайд…', missing: 'Слайд временно недоступен' },
+  kk: { section: 'Әдістемелік қолдау', previous: 'Алдыңғы слайд', next: 'Келесі слайд', slide: 'Слайд', of: '/', open: 'Презентацияны ашу', loading: 'Слайд жүктелуде…', missing: 'Слайд уақытша қолжетімсіз' }
 };
 
 const language = () => document.documentElement.lang === 'kk' ? 'kk' : 'ru';
@@ -175,7 +175,8 @@ function buildCard(deck, deckIndex) {
   let activeRequest = 0;
   let shownSlide;
   let stageState = 'loading';
-  const card = create('article', 'presentation-card video-card');
+  const card = create('article', 'presentation-entry');
+  const frame = create('div', 'presentation-card video-card');
   card.id = `presentation-${deck.id}`;
   const stage = create('div', 'presentation-stage');
   const previews = new Map();
@@ -195,11 +196,8 @@ function buildCard(deck, deckIndex) {
   const previous = create('button', null, '←');
   const next = create('button', null, '→');
   previous.type = next.type = 'button';
-  const counter = create('output');
+  const counter = create('output', 'presentation-slide-counter');
   counter.setAttribute('aria-live', 'polite');
-  controls.append(previous, counter, next);
-
-  const information = create('div', 'video-card-copy');
   const heading = create('h3');
   const titleId = 'presentation-title-' + (deckIndex + 1);
   heading.id = titleId;
@@ -207,8 +205,9 @@ function buildCard(deck, deckIndex) {
   const open = create('a', 'presentation-open');
   open.target = '_blank';
   open.rel = 'noopener noreferrer';
-  information.append(heading, open);
-  card.append(stage, controls, information);
+  controls.append(previous, open, next, counter);
+  frame.append(stage, controls);
+  card.append(frame, heading);
   stage.tabIndex = 0;
   stage.setAttribute('role', 'group');
 
@@ -228,6 +227,7 @@ function buildCard(deck, deckIndex) {
     status.hidden = stageState === 'ready';
     media.classList.toggle('presentation-media-pending', stageState !== 'ready');
     open.textContent = labels.open;
+    open.setAttribute('aria-label', labels.open + ' «' + heading.textContent + '»');
     const destination = new URL(sourceFor(deck, lang), document.baseURI);
     if (deck.languageQuery) destination.searchParams.set('lang', lang);
     if (deck.embedded) destination.hash = deck.fragment?.(index, lang) || `slide-${index + 1}`;

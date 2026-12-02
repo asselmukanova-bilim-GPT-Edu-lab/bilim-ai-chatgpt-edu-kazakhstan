@@ -39,7 +39,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: clamp(1rem, 2.6vw, 2rem);
     }
-    .presentation-card.video-card { min-width: 0; }
+    .presentation-entry { min-width: 0; }
     .presentation-card.video-card:hover { transform: none; }
     .presentation-card .presentation-stage {
       position: relative;
@@ -81,7 +81,6 @@
       align-items: center;
       justify-items: center;
       padding: .55rem .8rem;
-      border-bottom: 1px solid var(--line);
     }
     .presentation-controls button {
       min-width: 44px;
@@ -100,15 +99,28 @@
       opacity: .68;
       cursor: default;
     }
-    .presentation-controls output { font-size: .875rem; color: var(--muted); text-align: center; }
-    .presentation-card .video-card-copy { padding: clamp(.9rem, 2vw, 1.4rem); }
-    .presentation-card h3 { margin: 0; font-size: clamp(1rem, 2vw, 1.25rem); overflow-wrap: anywhere; }
+    .presentation-slide-counter {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .presentation-entry h3 {
+      margin: .65rem .25rem 0;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      overflow-wrap: anywhere;
+    }
     .presentation-open {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       min-height: 44px;
-      margin-block-start: .8rem;
-      padding: .55rem .9rem;
+      max-width: 100%;
+      padding: .45rem .7rem;
+      text-align: center;
+      line-height: 1.25;
       border: 1px solid var(--line);
       border-radius: .7rem;
       color: #4d27cc;
@@ -156,6 +168,6 @@
   </main>
   <script src="language-menu.js"></script>
   <script src="script.js?v=20261119-3"></script>
-  <script type="module" src="presentation-gallery.js?v=20261201-1"></script>
+  <script type="module" src="presentation-gallery.js?v=preview-controls-1"></script>
 </body>
 </html>
