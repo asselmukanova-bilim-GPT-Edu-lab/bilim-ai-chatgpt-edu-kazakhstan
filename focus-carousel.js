@@ -8,7 +8,6 @@ function createFocusCarousel(carousel, onChange) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const restTime = 3500;
   const travelTime = 1200;
-  const slots = [0, 1, 2, 3, -2, -1];
   let active = 0;
   let timer;
   let settleAt = 0;
@@ -35,7 +34,8 @@ function createFocusCarousel(carousel, onChange) {
     active = (active + direction + slides.length) % slides.length;
     settleAt = performance.now() + (motion.matches ? 0 : travelTime);
     slides.forEach((slide, index) => {
-      const offset = slots[(index - active + slides.length) % slides.length];
+      const relative = (index - active + slides.length) % slides.length;
+      const offset = relative > slides.length / 2 ? relative - slides.length : relative;
       const before = Number(slide.style.getPropertyValue('--slot'));
       slide.classList.toggle('is-wrapping', Math.abs(offset - before) > 1);
       slide.style.setProperty('--slot', offset);

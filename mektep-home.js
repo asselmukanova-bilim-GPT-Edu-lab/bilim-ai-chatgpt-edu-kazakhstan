@@ -29,6 +29,7 @@ const copy = {
       {alt:'STEM-проект «Робот-помощник в библиотеке» на казахском языке',intro:'Разработайте STEM-проект «Робот-помощник в библиотеке» с помощью плагина Gylym.'},
       {alt:'Спецификация оценивания по математике для 2-го класса, II четверть, на казахском языке',intro:'Подготовьте спецификацию оценивания по математике для 2-го класса с помощью плагина Ustaz.'},
       {alt:'Интерактивная модель круговорота воды на казахском языке',intro:'Сделайте урок содержательнее с помощью интерактивных заданий.'},
+      {alt:'Пример тарификационного списка педагогов',intro:['Для составления тарификационного списка используйте плагин ', 'Basqaru BilimAI Mektep', '.']},
     ],
     access:'Как начать работу', startTitle:'Как начать работу с ChatGPT Edu',
     activation:'Ещё не активировали лицензию', activationGuide:'Открыть инструкцию по активации',
@@ -141,6 +142,7 @@ const copy = {
       {alt:'«Кітапханадағы көмекші робот» STEM жобасы',intro:'Gylym плагинінің көмегімен «Кітапханадағы көмекші робот» STEM жобасын әзірлеңіз.'},
       {alt:'2-сыныптың II тоқсанына арналған математика пәні бойынша бағалау спецификациясы',intro:'Ustaz плагинінің көмегімен 2-сыныпқа арналған математика пәнінен бағалау спецификациясын әзірлеңіз.'},
       {alt:'Су айналымының интерактивті моделі',intro:'Сабақты интерактивті тапсырмалармен мазмұнды ете түсіңіз.'},
+      {alt:'Педагогтердің тарификациялық тізімінің үлгісі',intro:['Тарификация жасауда ', 'Basqaru BilimAI Mektep', ' плагинін қолданыңыз']},
     ],
     access:'Жұмысты қалай бастауға болады?', startTitle:'ChatGPT Edu-мен жұмысты қалай бастауға болады?',
     activation:'Лицензияны әлі белсендірмедіңіз бе?', activationGuide:'Белсендіру нұсқаулығын ашу',
@@ -287,7 +289,15 @@ function paint() {
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
   heroCarousel.setCopy(t.heroControls, t.heroScenes);
   t.heroScenes.forEach(({intro}, index) => {
-    heroDescriptions[index].textContent = intro;
+    const description = heroDescriptions[index];
+    if (typeof intro === 'string') {
+      description.textContent = intro;
+      return;
+    }
+    const [before, highlighted, after] = intro;
+    const emphasis = document.createElement('strong');
+    emphasis.textContent = highlighted;
+    description.replaceChildren(before, emphasis, after);
   });
   byId('close-dialog').setAttribute('aria-label', t.close);
   byId('close-teacher-account').setAttribute('aria-label', t.close);
