@@ -165,7 +165,6 @@ h1 { font-size: var(--mektep-h1); font-weight: 800; line-height: 1.11; letter-sp
   height: min(58vw, 46rem);
   border: 0;
 }
-.map-footer { margin-top: .85rem; text-align: end; }
 .section-heading { margin-bottom: 1.4rem; text-align: center; }
 .section-heading h2 {
   display: flex;
@@ -199,7 +198,6 @@ h1 { font-size: var(--mektep-h1); font-weight: 800; line-height: 1.11; letter-sp
 .product-guide-button { margin-top: auto; }
 .product-guide-button::after { content: ''; position: absolute; inset: 0; border-radius: var(--mektep-radius); }
 .card:has(.product-guide-button:focus-visible) { outline: 2px solid var(--mektep-accent); outline-offset: 3px; }
-.product-library { display: inline-flex; align-items: center; min-height: 44px; margin-top: .6rem; }
 
 footer { color: var(--mektep-paper); background: var(--mektep-ink); border-top: 3px solid var(--mektep-accent); }
 .footer-row { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 1.25rem clamp(1rem, 4vw, 3.75rem); padding-block: clamp(1.75rem, 4vw, 3.5rem); }
