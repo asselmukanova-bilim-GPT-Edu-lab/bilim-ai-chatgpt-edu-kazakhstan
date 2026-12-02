@@ -53,7 +53,8 @@
 }
 .focus-preview {
   position: relative;
-  width: min(100%, calc((var(--focus-height) - 2.75rem) * var(--preview-width) / var(--preview-height)));
+  container: focus-preview / inline-size;
+  width: min(100%, calc((var(--focus-height) - .5rem) * var(--preview-width) / var(--preview-height)));
   margin-inline: auto;
 }
 .focus-preview > img {
@@ -66,13 +67,12 @@
 .focus-plugin {
   --plugin-logo-size: 28px;
   position: absolute;
-  inset-block-start: 0;
-  inset-inline-end: .5rem;
+  inset-block-start: .875rem;
+  inset-inline-end: .625rem;
   display: flex;
   align-items: center;
   gap: .375rem;
   padding: .25rem .5rem .25rem .25rem;
-  transform: translateY(-88%);
   border: 1px solid #e0d7fa;
   border-radius: .625rem;
   color: #2e1d56;
@@ -101,6 +101,10 @@
   --plugin-icon-y: 12;
 }
 .focus-plugin--tarbie {
+  --plugin-logo-size: 20px;
+  gap: .25rem;
+  padding: .1875rem .375rem .1875rem .1875rem;
+  font-size: .625rem;
   --plugin-image: url("assets/mektep/hero-plugin-tarbie.png");
   --plugin-image-width: 733;
   --plugin-icon-size: 74;
@@ -108,6 +112,7 @@
   --plugin-icon-y: 14;
 }
 .focus-plugin--gylym {
+  inset-block-start: .375rem;
   --plugin-image: url("assets/mektep/hero-plugin-gylym.png");
   --plugin-image-width: 539;
   --plugin-icon-size: 75;
@@ -158,8 +163,22 @@
   .focus-previous, .focus-next { top: calc((var(--focus-height) + 2.5rem) / 2); }
 }
 
-@media (max-width: 24rem) {
-  .focus-plugin-brand { display: none; }
+@container focus-preview (max-width: 30rem) {
+  .focus-plugin {
+    --plugin-logo-size: 14px;
+    inset-block-start: .25rem;
+    inset-inline-end: .25rem;
+    padding: .125rem;
+    border-radius: .375rem;
+    box-shadow: 0 1px 4px rgb(38 20 83 / 12%);
+  }
+  .focus-plugin > :not(.focus-plugin-icon) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
