@@ -1,16 +1,18 @@
 .focus-carousel {
-  --focus-height: 380px;
+  --focus-height: clamp(26rem, 32vw, 30rem);
+  --focus-active-scale: 1.12;
+  --focus-viewport-height: calc(var(--focus-height) * var(--focus-active-scale) + 1.875rem);
   --focus-time: 1200ms;
   --focus-ease: cubic-bezier(0.25, 1, 0.5, 1);
   position: relative;
-  width: min(100%, 76rem);
+  width: min(100%, 82rem);
   margin-inline: auto;
 }
 
 .focus-viewport {
   position: relative;
   container-type: inline-size;
-  height: calc(var(--focus-height) + 4rem);
+  height: var(--focus-viewport-height);
   overflow: hidden;
   overflow: clip;
   touch-action: pan-y pinch-zoom;
@@ -19,9 +21,9 @@
 }
 
 .focus-slide {
-  --focus-step: 37.5cqw;
-  --focus-width: min(570px, 47cqw);
-  --focus-scale: .43;
+  --focus-step: 38.5cqw;
+  --focus-width: 51cqw;
+  --focus-scale: .36;
   position: absolute;
   bottom: 1.5rem;
   left: 50%;
@@ -36,7 +38,7 @@
 }
 
 .focus-slide.is-adjacent { opacity: .30; }
-.focus-slide.active { --focus-scale: 1.12; z-index: 1; opacity: 1; pointer-events: auto; }
+.focus-slide.active { --focus-scale: var(--focus-active-scale); z-index: 1; opacity: 1; pointer-events: auto; }
 .focus-slide img {
   display: block;
   width: 100%;
@@ -68,26 +70,35 @@
   height: 44px;
   padding: 0;
   color: #fff;
-  border: 1px solid rgb(255 255 255 / 52%);
+  border: 0;
   border-radius: 50%;
-  background: rgb(41 28 83 / 62%);
+  background: transparent;
 }
-.focus-control:hover { background: #5e35f2; }
 .focus-control:focus-visible { outline-color: #fff; }
-.focus-previous, .focus-next { top: calc((var(--focus-height) + 4rem) / 2); transform: translateY(-50%); }
+.focus-previous, .focus-next {
+  top: calc(var(--focus-viewport-height) / 2);
+  color: rgb(255 255 255 / 84%);
+  -webkit-tap-highlight-color: transparent;
+  transform: translateY(-50%);
+}
+.focus-previous:hover, .focus-next:hover,
+.focus-previous:active, .focus-next:active { color: #fff; }
 .focus-previous { left: clamp(.5rem, 2vw, 1.25rem); }
 .focus-next { right: clamp(.5rem, 2vw, 1.25rem); }
-.focus-playback { position: relative; margin: 0 auto .25rem; border-color: transparent; background: transparent; }
+.focus-playback { position: relative; margin: 0 auto .25rem; }
+.focus-playback:hover { background: #5e35f2; }
 .focus-play-icon, .focus-carousel.is-paused .focus-pause-icon { display: none; }
 .focus-carousel.is-paused .focus-play-icon { display: block; }
 .focus-status { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 46.25rem) {
-  .focus-carousel { --focus-height: clamp(180px, 57vw, 260px); }
-  .focus-viewport { height: calc(var(--focus-height) + 2.5rem); }
-  .focus-slide { --focus-width: 63cqw; --focus-step: 42cqw; --focus-scale: .21; bottom: 1.15rem; }
-  .focus-slide.active { --focus-scale: 1.12; }
-  .focus-previous, .focus-next { top: calc((var(--focus-height) + 2.5rem) / 2); }
+  .focus-carousel {
+    --focus-height: clamp(12.5rem, 64vw, 18rem);
+    --focus-viewport-height: calc(var(--focus-height) * var(--focus-active-scale) + 1.5rem);
+  }
+  .focus-slide { --focus-width: 68cqw; --focus-step: 44cqw; --focus-scale: .16; bottom: 1.15rem; }
+  .focus-previous { left: .125rem; }
+  .focus-next { right: .125rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
